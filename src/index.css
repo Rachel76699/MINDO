@@ -84,7 +84,16 @@ h3 {
   margin: 15mm;
 }
 
+/* מראה לוח מודפס לרוחב הדף */
+@page landscape {
+  size: A4 landscape;
+}
+
 @media print {
+  .print-landscape {
+    page: landscape;
+  }
+
   body {
     background: white;
     print-color-adjust: exact;

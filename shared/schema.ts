@@ -1,7 +1,9 @@
 import { z } from 'zod'
 
-export const outputTypes = ['lesson_plan', 'worksheet'] as const
+export const outputTypes = ['lesson_plan', 'worksheet', 'board'] as const
 export type OutputType = (typeof outputTypes)[number]
+/** מראה לוח הוא אופציונלי ולכן אינו מסומן מראש */
+export const defaultOutputs: OutputType[] = ['lesson_plan', 'worksheet']
 export type Reliance = 'source_only' | 'expanded' | 'ai_only'
 
 export const relianceNames: Record<Reliance, string> = {
@@ -10,7 +12,7 @@ export const relianceNames: Record<Reliance, string> = {
   ai_only: 'רק ידע של ה-AI',
 }
 
-export const outputNames: Record<OutputType, string> = { lesson_plan: 'מערך שיעור', worksheet: 'דף עבודה' }
+export const outputNames: Record<OutputType, string> = { lesson_plan: 'מערך שיעור', worksheet: 'דף עבודה', board: 'מראה לוח' }
 
 /** סוגי הקטעים בדף העבודה, לפי סדר הופעתם */
 export const taskKinds = ['facts', 'concepts', 'completion', 'question', 'summary'] as const
@@ -23,6 +25,10 @@ export const taskNames: Record<TaskKind, string> = {
   question: 'שאלה פתוחה',
   summary: 'סיכום השיעור',
 }
+
+/** אזורי הלוח, מימין לשמאל */
+export const boardAreas = ['concepts', 'main', 'task', 'summary'] as const
+export type BoardArea = (typeof boardAreas)[number]
 
 const base = {
   heading: z.string(),
@@ -42,6 +48,11 @@ export const worksheetSchema = z.object({
   sections: z.array(z.object({ ...base, kind: z.enum(taskKinds), words: z.array(z.string()), answer: z.string() })).min(1),
 })
 
+export const boardSchema = z.object({
+  title: z.string(),
+  sections: z.array(z.object({ ...base, area: z.enum(boardAreas) })).min(1),
+})
+
 export interface Section {
   heading: string
   origin: 'source' | 'expansion' | 'missing'
@@ -53,6 +64,8 @@ export interface Section {
   kind?: TaskKind
   /** מחסן מילים, בהשלמת משפטים */
   words?: string[]
+  /** במראה לוח */
+  area?: BoardArea
   /** המורה שינתה את הקטע */
   edited?: boolean
 }

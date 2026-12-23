@@ -55,6 +55,6 @@ describe('stepError', () => {
   })
 
   it('דורש לפחות תוצר אחד', () => {
-    expect(stepError(5, { ...emptyDraft, lessonPlan: false, worksheet: false })).not.toBeNull()
+    expect(stepError(5, { ...emptyDraft, types: [] })).not.toBeNull()
   })
 })

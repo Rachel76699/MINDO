@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
-import { taskKinds, type OutputContent, type Section } from '../shared/schema'
+import { boardAreas, taskKinds, type OutputContent, type Section } from '../shared/schema'
 import { findBlocked } from '../worker/blocklist'
 import { generate } from '../worker/gemini'
 import { systemPrompt, userPrompt } from '../worker/prompts'
@@ -58,6 +58,16 @@ describe('סוגי משימות בדף העבודה', () => {
 
   it('הפרומפט דורש את כל הסוגים', () => {
     for (const kind of taskKinds) expect(systemPrompt('worksheet', 'source_only')).toContain(`kind="${kind}"`)
+  })
+})
+
+describe('מראה לוח', () => {
+  it('הפרומפט דורש את כל האזורים', () => {
+    for (const area of boardAreas) expect(systemPrompt('board', 'source_only')).toContain(`area="${area}"`)
+  })
+
+  it('האזור נשמר גם כשקטע לא אומת', () => {
+    expect(check({ area: 'task', quotes: [] })).toMatchObject({ origin: 'missing', area: 'task' })
   })
 })
 

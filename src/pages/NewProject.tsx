@@ -1,13 +1,18 @@
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { relianceNames, type OutputType } from '../../shared/schema'
+import { outputNames, relianceNames, type OutputType } from '../../shared/schema'
 import { useAuth } from '../components/AuthProvider'
 import { Icon } from '../components/ui'
 import { extractFile, ExtractError } from '../lib/extract'
 import { saveProject } from '../lib/projects'
-import { draftReliance, emptyDraft, fileError, MAX_SOURCES, MAX_TEXT_CHARS, sourceCount, stepError, totalChars, type Draft, type SourceFile } from '../lib/wizard'
+import { draftReliance, emptyDraft, fileError, MAX_SOURCES, MAX_TEXT_CHARS, sourceCount, stepError, toggleType, totalChars, type Draft, type SourceFile } from '../lib/wizard'
 
 const stepNames = ['סוג פעילות', 'פרטי השיעור', 'חומרי מקור', 'מידת הסתמכות', 'בחירת תוצרים']
+const outputChoices: [OutputType, string, string][] = [
+  ['lesson_plan', 'menu_book', 'תוכנית הוראה מחולקת לזמנים.'],
+  ['worksheet', 'description', 'עובדות ומושגים, השלמת משפטים ממחסן מילים, שאלות פתוחות וסיכום, עם תשובות למורה.'],
+  ['board', 'co_present', 'מה לכתוב על הלוח: מושגים, נקודות מרכזיות, משימה וסיכום.'],
+]
 const grades = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'].map((g) => `כיתה ${g}`)
 
 export function NewProject() {
@@ -40,8 +45,7 @@ export function NewProject() {
     setError(null)
     try {
       const id = await saveProject(client, session!.user.id, draft)
-      const types: OutputType[] = [...(draft.lessonPlan ? ['lesson_plan' as const] : []), ...(draft.worksheet ? ['worksheet' as const] : [])]
-      navigate(`/projects/${id}`, generate ? { state: { types } } : undefined)
+      navigate(`/projects/${id}`, generate ? { state: { types: draft.types } } : undefined)
     } catch {
       setError('השמירה נכשלה. נא לנסות שוב.')
       setSaving(false)
@@ -92,7 +96,7 @@ export function NewProject() {
 
       {step === 1 && (
         <div className="grid gap-6 md:grid-cols-3">
-          <Choice selected icon="menu_book" title="שיעור">מערך שיעור מובנה לכיתה ודף עבודה.</Choice>
+          <Choice selected icon="menu_book" title="שיעור">מערך שיעור מובנה לכיתה, דף עבודה ומראה לוח.</Choice>
           {[['co_present', 'הרצאה'], ['library_books', 'קורס']].map(([icon, title]) => (
             <div key={title} className="card rounded-xl bg-surface-low opacity-60">
               <Icon name={icon} className="text-3xl" />
@@ -220,12 +224,11 @@ export function NewProject() {
       {step === 5 && (
         <div className="grid items-start gap-6 lg:grid-cols-3">
           <div className="flex flex-col gap-4 lg:col-span-2">
-            <Choice selected={draft.lessonPlan} onClick={() => update({ lessonPlan: !draft.lessonPlan })} icon="menu_book" title="מערך שיעור">
-              תוכנית הוראה מחולקת לזמנים.
-            </Choice>
-            <Choice selected={draft.worksheet} onClick={() => update({ worksheet: !draft.worksheet })} icon="description" title="דף עבודה">
-              עובדות ומושגים, השלמת משפטים ממחסן מילים, שאלות פתוחות וסיכום, עם תשובות למורה.
-            </Choice>
+            {outputChoices.map(([type, icon, text]) => (
+              <Choice key={type} selected={draft.types.includes(type)} onClick={() => update({ types: toggleType(draft.types, type) })} icon={icon} title={outputNames[type]}>
+                {text}
+              </Choice>
+            ))}
           </div>
           <aside className="card rounded-xl">
             <h2 className="border-b border-outline pb-3 text-xl">סיכום בחירות</h2>

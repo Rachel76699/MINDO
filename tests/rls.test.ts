@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import migration from '../supabase/migrations/20261223000000_init.sql?raw'
 import approval from '../supabase/migrations/20261224000000_approval.sql?raw'
 import aiOnly from '../supabase/migrations/20261225000000_ai_only.sql?raw'
+import board from '../supabase/migrations/20261226000000_board.sql?raw'
 
 // תחליף מינימלי לסכמות ש-Supabase מספק
 const supabaseStub = `
@@ -42,6 +43,7 @@ beforeAll(async () => {
   await db.exec(`insert into auth.users (id) values ('${A}'), ('${B}')`)
   await db.exec(approval) // A ו-B רשומות מלפני כן, ולכן מאושרות
   await db.exec(aiOnly)
+  await db.exec(board)
   await db.exec(`insert into auth.users (id) values ('${C}')`)
   await as(A)
   projectA = (await db.query<{ id: string }>(insertProject)).rows[0].id
@@ -124,6 +126,13 @@ describe('מגבלות', () => {
   it('משתמשת לא יכולה לכתוב ליומן ההפקות', async () => {
     await as(A)
     await expect(db.query(`insert into generation_log (user_id) values ('${A}')`)).rejects.toThrow()
+  })
+
+  it('סוג תוצר: מראה לוח מותר, ערך לא מוכר נדחה', async () => {
+    await as(A)
+    const insert = (type: string) => db.query(`insert into outputs (project_id, type, content) values ($1, $2, '{}')`, [projectA, type])
+    await insert('board')
+    await expect(insert('other')).rejects.toThrow()
   })
 
   it('עד 5 מקורות לפרויקט', async () => {

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
-import { outputNames, outputTypes, relianceNames, type Reliance, type GeneratedOutput, type OutputContent, type OutputType } from '../../shared/schema'
+import { defaultOutputs, outputNames, outputTypes, relianceNames, type Reliance, type GeneratedOutput, type OutputContent, type OutputType } from '../../shared/schema'
 import { useAuth } from '../components/AuthProvider'
 import { DuplicateButton } from '../components/DuplicateButton'
 import { OutputView } from '../components/OutputView'
 import { Icon } from '../components/ui'
+import { toggleType } from '../lib/wizard'
 import { loadDraft, requestOutputs, storeDraft } from '../lib/generate'
 import { approveOutput, loadSaved, mergeOutputs, type OutputItem } from '../lib/outputs'
 
@@ -31,7 +32,7 @@ function ProjectPage({ id }: { id: string }) {
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
   const [printAnswers, setPrintAnswers] = useState(false)
-  const [types, setTypes] = useState<OutputType[]>([...outputTypes])
+  const [types, setTypes] = useState<OutputType[]>(defaultOutputs)
   const [active, setActive] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -145,7 +146,7 @@ function ProjectPage({ id }: { id: string }) {
               <input
                 type="checkbox"
                 checked={types.includes(type)}
-                onChange={(e) => setTypes(e.target.checked ? [...types, type] : types.filter((t) => t !== type))}
+                onChange={() => setTypes(toggleType(types, type))}
               />
               {outputNames[type]}
             </label>

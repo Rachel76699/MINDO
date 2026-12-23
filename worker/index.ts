@@ -8,7 +8,7 @@ import { systemPrompt, userPrompt, type Lesson } from './prompts'
 import { verifyContent } from './verify'
 import { weekStart } from './week'
 
-const requestSchema = z.object({ projectId: z.uuid(), types: z.array(z.enum(outputTypes)).min(1).max(2) })
+const requestSchema = z.object({ projectId: z.uuid(), types: z.array(z.enum(outputTypes)).min(1).max(outputTypes.length) })
 
 async function handleGenerate(request: Request, env: Env): Promise<GeneratedOutput[]> {
   const { db, user: account } = await authenticate(request, env)

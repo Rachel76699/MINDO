@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { lessonSchema, worksheetSchema, type OutputContent, type OutputType } from '../shared/schema'
+import { boardSchema, lessonSchema, worksheetSchema, type OutputContent, type OutputType } from '../shared/schema'
 
 /** שגיאה שההודעה שלה מוצגת למשתמשת */
 export class UserError extends Error {
@@ -10,7 +10,7 @@ export class UserError extends Error {
   }
 }
 
-const schemas = { lesson_plan: lessonSchema, worksheet: worksheetSchema }
+const schemas = { lesson_plan: lessonSchema, worksheet: worksheetSchema, board: boardSchema }
 const categories = ['HARASSMENT', 'HATE_SPEECH', 'SEXUALLY_EXPLICIT', 'DANGEROUS_CONTENT']
 
 export async function generate(

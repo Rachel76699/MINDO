@@ -1,4 +1,4 @@
-import type { Reliance } from '../../shared/schema'
+import { defaultOutputs, type OutputType, type Reliance } from '../../shared/schema'
 
 export const MAX_SOURCES = 5
 export const MAX_FILE_BYTES = 25 * 1024 * 1024
@@ -22,8 +22,7 @@ export interface Draft {
   text: string
   /** הבחירה של המורה. בלי מקורות קובע draftReliance */
   reliance: Reliance
-  lessonPlan: boolean
-  worksheet: boolean
+  types: OutputType[]
 }
 
 export const emptyDraft: Draft = {
@@ -34,8 +33,7 @@ export const emptyDraft: Draft = {
   files: [],
   text: '',
   reliance: 'source_only',
-  lessonPlan: true,
-  worksheet: true,
+  types: defaultOutputs,
 }
 
 /** טקסט מודבק נחשב כמקור אחד */
@@ -47,6 +45,9 @@ export function sourceCount(draft: Pick<Draft, 'files' | 'text'>): number {
 export function draftReliance(draft: Pick<Draft, 'files' | 'text' | 'reliance'>): Reliance {
   return sourceCount(draft) === 0 ? 'ai_only' : draft.reliance
 }
+
+export const toggleType = (types: OutputType[], type: OutputType): OutputType[] =>
+  types.includes(type) ? types.filter((other) => other !== type) : [...types, type]
 
 export function fileError(file: { name: string; size: number }): string | null {
   if (!/\.(pdf|docx)$/i.test(file.name)) return `${file.name}: אפשר להעלות רק קובצי PDF או Word (docx).`
@@ -73,6 +74,6 @@ export function stepError(step: number, draft: Draft): string | null {
     if (sourceCount(draft) > MAX_SOURCES) return `אפשר לצרף עד ${MAX_SOURCES} מקורות.`
     if (totalChars(draft) > MAX_TEXT_CHARS) return 'הטקסט בכל המקורות יחד ארוך מ-150,000 תווים. נא לקצר.'
   }
-  if (step === 5 && !draft.lessonPlan && !draft.worksheet) return 'נא לבחור לפחות תוצר אחד.'
+  if (step === 5 && !draft.types.length) return 'נא לבחור לפחות תוצר אחד.'
   return null
 }
