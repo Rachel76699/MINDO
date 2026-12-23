@@ -1,7 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { loadDraft, storeDraft } from './generate'
+import { clearDraft, loadDraft, storeDraft } from './generate'
 import { loadSaved, mergeOutputs } from './outputs'
 import { draftReliance, type Draft } from './wizard'
+
+/** נאכף במסד (project_limit.sql). יש לשנות בשני המקומות */
+export const MAX_PROJECTS = 20
+
+export function projectError(failure: unknown, fallback: string): string {
+  const message = (failure as { message?: string } | null)?.message ?? ''
+  return message.includes('too_many_projects') ? `אפשר לשמור עד ${MAX_PROJECTS} פרויקטים. יש למחוק פרויקט קיים ולנסות שוב.` : fallback
+}
 
 const mimeTypes = {
   pdf: 'application/pdf',
@@ -89,6 +97,25 @@ export async function duplicateProject(client: SupabaseClient, userId: string, p
     await client.from('projects').delete().eq('id', id)
     throw failure
   }
+}
+
+/** מוחק פרויקט לצמיתות. מחזיר false אם הפרויקט נמחק אך הקבצים שלו נשארו באחסון. */
+export async function deleteProject(client: SupabaseClient, userId: string, projectId: string): Promise<boolean> {
+  const sources = await client.from('sources').select('storage_path').eq('project_id', projectId).not('storage_path', 'is', null)
+  if (sources.error) throw sources.error
+  const deleted = await client.from('projects').delete().eq('id', projectId).select('id')
+  if (deleted.error) throw deleted.error
+  if (!deleted.data.length) throw new Error('הפרויקט לא נמחק')
+  clearDraft(userId, projectId)
+
+  const paths = [...new Set(sources.data.map((source) => source.storage_path as string))]
+  if (!paths.length) return true
+  // פרויקט משוכפל משתמש באותם קבצים, לכן מוחקים רק קובץ שאין לו עוד שימוש
+  const used = await client.from('sources').select('storage_path').in('storage_path', paths)
+  if (used.error) return false
+  const unused = paths.filter((path) => !used.data.some((source) => source.storage_path === path))
+  if (!unused.length) return true
+  return !(await client.storage.from('sources').remove(unused)).error
 }
 
 export const copyTopic = (topic: string) => `${topic.slice(0, 292)} (עותק)`

@@ -1,10 +1,10 @@
-import { useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { outputNames, relianceNames, type OutputType } from '../../shared/schema'
 import { useAuth } from '../components/AuthProvider'
 import { Icon } from '../components/ui'
 import { extractFile, ExtractError } from '../lib/extract'
-import { saveProject } from '../lib/projects'
+import { MAX_PROJECTS, projectError, saveProject } from '../lib/projects'
 import { draftReliance, emptyDraft, fileError, MAX_SOURCES, MAX_TEXT_CHARS, sourceCount, stepError, toggleType, totalChars, type Draft, type SourceFile } from '../lib/wizard'
 
 const stepNames = ['סוג פעילות', 'פרטי השיעור', 'חומרי מקור', 'מידת הסתמכות', 'בחירת תוצרים']
@@ -22,6 +22,16 @@ export function NewProject() {
   const [step, setStep] = useState(1)
   const [draft, setDraft] = useState(emptyDraft)
   const [error, setError] = useState<string | null>(null)
+
+  const [full, setFull] = useState(false)
+
+  // מודיעים על המגבלה בתחילת האשף, לא אחרי מילוי הפרטים
+  useEffect(() => {
+    client
+      .from('projects')
+      .select('id', { count: 'exact', head: true })
+      .then(({ count }) => setFull((count ?? 0) >= MAX_PROJECTS))
+  }, [client])
 
   const reliance = draftReliance(draft)
   const hasSources = sourceCount(draft) > 0
@@ -46,8 +56,8 @@ export function NewProject() {
     try {
       const id = await saveProject(client, session!.user.id, draft)
       navigate(`/projects/${id}`, generate ? { state: { types: draft.types } } : undefined)
-    } catch {
-      setError('השמירה נכשלה. נא לנסות שוב.')
+    } catch (failure) {
+      setError(projectError(failure, 'השמירה נכשלה. נא לנסות שוב.'))
       setSaving(false)
     }
   }
@@ -93,6 +103,12 @@ export function NewProject() {
           ))}
         </div>
       </header>
+
+      {full && (
+        <p role="alert" className="rounded-md bg-missing-container p-3 text-on-missing-container">
+          הגעת ל-{MAX_PROJECTS} פרויקטים שמורים, ולכן אי אפשר לשמור פרויקט נוסף. <Link to="/projects" className="underline">למחיקת פרויקט קיים</Link>
+        </p>
+      )}
 
       {step === 1 && (
         <div className="grid gap-6 md:grid-cols-3">

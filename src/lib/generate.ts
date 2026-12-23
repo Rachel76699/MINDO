@@ -24,6 +24,8 @@ export function loadDraft(userId: string, projectId: string): GeneratedOutput[] 
   }
 }
 
+export const clearDraft = (userId: string, projectId: string) => localStorage.removeItem(key(userId, projectId))
+
 export function storeDraft(userId: string, projectId: string, outputs: GeneratedOutput[]) {
   localStorage.setItem(key(userId, projectId), JSON.stringify(outputs))
 }

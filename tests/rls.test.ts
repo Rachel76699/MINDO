@@ -4,6 +4,7 @@ import migration from '../supabase/migrations/20261223000000_init.sql?raw'
 import approval from '../supabase/migrations/20261224000000_approval.sql?raw'
 import aiOnly from '../supabase/migrations/20261225000000_ai_only.sql?raw'
 import board from '../supabase/migrations/20261226000000_board.sql?raw'
+import limit from '../supabase/migrations/20261227000000_project_limit.sql?raw'
 
 // תחליף מינימלי לסכמות ש-Supabase מספק
 const supabaseStub = `
@@ -44,6 +45,7 @@ beforeAll(async () => {
   await db.exec(approval) // A ו-B רשומות מלפני כן, ולכן מאושרות
   await db.exec(aiOnly)
   await db.exec(board)
+  await db.exec(limit)
   await db.exec(`insert into auth.users (id) values ('${C}')`)
   await as(A)
   projectA = (await db.query<{ id: string }>(insertProject)).rows[0].id
@@ -117,6 +119,16 @@ describe('שכפול', () => {
 })
 
 describe('מגבלות', () => {
+  it('עד 20 פרויקטים לכל משתמשת, ומחיקה מפנה מקום', async () => {
+    await as(B)
+    for (let i = 0; i < 20; i++) await db.query(insertProject)
+    await expect(db.query(insertProject)).rejects.toThrow('too_many_projects')
+    await db.query('delete from projects where id = (select id from projects limit 1)')
+    expect(await count(insertProject)).toBe(1)
+    await as(A)
+    expect(await count(insertProject)).toBe(1)
+  })
+
   it('מצב הסתמכות: ai_only מותר, ערך לא מוכר נדחה', async () => {
     await as(A)
     expect(await count(insertProject.replace('source_only', 'ai_only'))).toBe(1)
