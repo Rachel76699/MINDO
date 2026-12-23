@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אשף פרויקט חדש — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Focused Wizard Header -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline px-8 py-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="#dashboard" aria-label="חזרה ללוח הבקרה" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">יצירת פרויקט חדש</h1>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">שלב <span id="step-num" class="tabular-nums">1</span> מתוך 5</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-body-sm text-source-emerald">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span>
+        <span data-design-text-token="body-sm">נשמר אוטומטית</span>
+      </div>
+    </div>
+
+    <!-- Refined RTL Stepper (Right to Left) -->
+    <nav class="max-w-5xl mx-auto mt-5 pt-4 border-t border-outline grid grid-cols-5 gap-3" aria-label="שלבי האשף">
+      <button type="button" onclick="goToStep(1)" id="stp-btn-1" class="flex items-center gap-2.5 text-right pb-2 border-b-2 border-accent text-primary cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center tabular-nums">1</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">סוג פעילות</span>
+      </button>
+      <button type="button" onclick="goToStep(2)" id="stp-btn-2" class="flex items-center gap-2.5 text-right pb-2 border-b-2 border-transparent text-on-surface-variant hover:text-primary cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm flex items-center justify-center tabular-nums">2</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">פרטי השיעור</span>
+      </button>
+      <button type="button" onclick="goToStep(3)" id="stp-btn-3" class="flex items-center gap-2.5 text-right pb-2 border-b-2 border-transparent text-on-surface-variant hover:text-primary cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm flex items-center justify-center tabular-nums">3</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">חומרי מקור</span>
+      </button>
+      <button type="button" onclick="goToStep(4)" id="stp-btn-4" class="flex items-center gap-2.5 text-right pb-2 border-b-2 border-transparent text-on-surface-variant hover:text-primary cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm flex items-center justify-center tabular-nums">4</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">מידת הסתמכות</span>
+      </button>
+      <button type="button" onclick="goToStep(5)" id="stp-btn-5" class="flex items-center gap-2.5 text-right pb-2 border-b-2 border-transparent text-on-surface-variant hover:text-primary cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant text-label-sm flex items-center justify-center tabular-nums">5</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">בחירת תוצרים</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto p-8 flex flex-col gap-8">
+
+    <!-- STEP 1: סוג פעילות -->
+    <section id="wizard-step-1" class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">איזו פעילות תרצי להכין?</h2>
+        <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">בחרי את פורמט ההוראה כדי שנתאים את מבנה המערך והשאלות.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div role="button" tabindex="0" class="bg-surface border-2 border-accent rounded-xl p-7 shadow-sm flex flex-col justify-between gap-4 cursor-pointer h-full">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-lg bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">שיעור</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">מערך שיעור מובנה לכיתה, כולל דף עבודה ומראה לוח.</p>
+          </div>
+        </div>
+
+        <div aria-disabled="true" class="bg-surface-container-low border border-outline rounded-xl p-7 opacity-65 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">co_present</span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline text-label-sm" data-design-text-token="label-sm">בקרוב</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-sm text-on-surface-variant" data-design-text-token="headline-sm">הרצאה</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">מבנה הרצאה אקדמית עם נקודות דיון ושקפים.</p>
+          </div>
+        </div>
+
+        <div aria-disabled="true" class="bg-surface-container-low border border-outline rounded-xl p-7 opacity-65 flex flex-col justify-between gap-4 h-full">
+          <div class="flex items-center justify-between">
+            <span class="w-12 h-12 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">library_books</span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface text-on-surface-variant border border-outline text-label-sm" data-design-text-token="label-sm">בקרוב</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-headline-sm text-on-surface-variant" data-design-text-token="headline-sm">קורס</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">סילבוס ורצף של מספר שיעורים לאורך סמסטר.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: פרטי השיעור -->
+    <section id="wizard-step-2" hidden class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">פרטי השיעור</h2>
+        <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">הגדירי את הנושא, מטרות הלמידה, שכבת הגיל ומשך הזמן.</p>
+      </div>
+      <div class="bg-surface border border-outline rounded-xl p-8 flex flex-col gap-6 shadow-sm">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-md text-on-surface font-medium" data-design-text-token="label-md">נושא השיעור</span>
+          <input type="text" value="מחזור המים בטבע" class="px-3.5 py-2.5 rounded-md bg-background border border-outline-variant text-body-md">
+        </label>
+
+        <div class="flex flex-col gap-2">
+          <span class="text-label-md text-on-surface font-medium" data-design-text-token="label-md">מטרות למידה</span>
+          <textarea rows="2" class="px-3.5 py-2.5 rounded-md bg-background border border-outline-variant text-body-md">התלמידים יכירו את שלושת מצבי הצבירה של המים בטבע ויזהו את תהליכי ההתאדות, העיבוי והמשקעים.</textarea>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline text-label-sm">הבנת תהליך ההתאדות <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span></span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline text-label-sm">קישור לתופעות מזג אוויר <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span></span>
+            <button type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm font-medium">+ הוספת מטרה</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-on-surface font-medium" data-design-text-token="label-md">שכבת גיל</span>
+            <select class="px-3.5 py-2.5 rounded-md bg-background border border-outline-variant text-body-md">
+              <option>כיתה ד׳</option>
+              <option selected>כיתה ה׳</option>
+              <option>כיתה ו׳</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-on-surface font-medium" data-design-text-token="label-md">משך השיעור (דקות)</span>
+            <select class="px-3.5 py-2.5 rounded-md bg-background border border-outline-variant text-body-md tabular-nums">
+              <option>30 דקות</option>
+              <option selected>45 דקות</option>
+              <option>90 דקות (שיעור כפול)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-md text-on-surface font-medium" data-design-text-token="label-md">הערות נוספות (אופציונלי)</span>
+          <textarea rows="2" placeholder="לדוגמה: לשלב שאלה אחת מאתגרת לתלמידים מתקדמים..." class="px-3.5 py-2.5 rounded-md bg-background border border-outline-variant text-body-md"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- STEP 3: חומרי מקור -->
+    <section id="wizard-step-3" hidden class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">חומרי מקור</h2>
+        <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">העלי את הקבצים שעליהם יתבסס השיעור.</p>
+      </div>
+      <div class="bg-surface border border-outline rounded-xl p-8 flex flex-col gap-6 shadow-sm">
+        <div class="flex items-center gap-2 border-b border-outline pb-3">
+          <button type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary text-label-md font-medium">העלאת קבצים (PDF, Word)</button>
+          <button type="button" class="px-4 py-2 rounded-md text-on-surface-variant hover:text-primary text-label-md font-medium">הדבקת טקסט חופשי</button>
+          <button type="button" disabled class="px-4 py-2 rounded-md text-on-surface-variant/60 text-label-md inline-flex items-center gap-2 cursor-not-allowed">
+            <span>הוספת קישור</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container text-label-sm">בקרוב</span>
+          </button>
+        </div>
+
+        <!-- Drag & Drop Dropzone -->
+        <div class="border-2 border-dashed border-outline-variant rounded-xl p-10 text-center bg-background flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">upload_file</span>
+          </span>
+          <p class="font-title text-title-md text-primary" data-design-text-token="title-md">גררי לכאן קובצי PDF או Word, או לחצי לבחירה</p>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">עד 25MB לקובץ • הטקסט מחולץ באופן פרטי ומאובטח</p>
+        </div>
+
+        <!-- Uploaded Files List -->
+        <div class="flex flex-col gap-3">
+          <div class="border border-outline rounded-lg p-4 bg-background flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-source-emerald" aria-hidden="true">description</span>
+                <div>
+                  <p class="text-label-lg text-on-surface font-medium" data-design-text-token="label-lg">מחזור_המים.pdf</p>
+                  <p class="text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2.4 MB • הצליח</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm">הצליח</span>
+                <button type="button" aria-label="הסרת קובץ" class="text-on-surface-variant hover:text-missing-coral"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+            <details class="border-t border-outline pt-2">
+              <summary class="text-label-md text-secondary cursor-pointer">תצוגה מקדימה של הטקסט שחולץ</summary>
+              <p class="text-body-sm text-on-surface-variant mt-2 bg-surface p-3 rounded-md border border-outline">
+                מחזור המים בטבע הוא תנועה מתמדת של מים בין הים, האטמוספרה והיבשה. השמש מחממת את פני המים וגורמת להתאדות...
+              </p>
+            </details>
+          </div>
+
+          <!-- Error State Example -->
+          <div class="border border-missing-coral/30 rounded-lg p-4 bg-missing-coral-container flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-missing-coral" aria-hidden="true">error_outline</span>
+              <div>
+                <p class="text-label-md text-on-missing-coral-container font-medium" data-design-text-token="label-md">סריקה_ישנה.pdf (4.1 MB) • נכשל</p>
+                <p class="text-body-sm text-on-missing-coral-container" data-design-text-token="body-sm">לא הצלחנו לחלץ טקסט מהקובץ. נסי קובץ אחר</p>
+              </div>
+            </div>
+            <button type="button" class="px-3.5 py-2 rounded-md bg-surface border border-missing-coral/30 text-missing-coral text-label-sm font-medium shrink-0">
+              העלאת קובץ חלופי
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: מידת הסתמכות על המקור -->
+    <section id="wizard-step-4" hidden class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">מידת הסתמכות על המקור</h2>
+        <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">קבעי כיצד הבינה המלאכותית תתייחס לחומר שהעלית.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article class="bg-surface border border-outline rounded-xl p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-source-emerald text-headline-md" aria-hidden="true">verified</span>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">רק מהחומר שסיפקתי</h3>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">אפס המצאות. אם חסר מידע להשלמת מטרה, המערכת תסמן זאת בבירור.</p>
+          </div>
+          <div class="p-3 rounded-md bg-background border border-outline flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm">מהמקור</span>
+            <span class="px-2 py-0.5 rounded-full bg-missing-coral-container text-on-missing-coral-container text-label-sm">חסר מידע</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border-2 border-accent rounded-xl p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">auto_awesome</span>
+              <span class="material-symbols-outlined text-accent" aria-hidden="true">check_circle</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">בסיס + הרחבות</h3>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">החומר שלך משמש בסיס, וכל השלמה פדגוגית מסומנת בתגית ״הרחבה״.</p>
+          </div>
+          <div class="p-3 rounded-md bg-background border border-outline flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm">מהמקור</span>
+            <span class="px-2 py-0.5 rounded-full bg-expansion-violet-container text-on-expansion-violet-container text-label-sm">הרחבה</span>
+          </div>
+        </article>
+
+        <article class="bg-surface border border-outline rounded-xl p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">explore</span>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">חופשי</h3>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">שילוב רחב של חומר המקור עם ידע כללי, דוגמאות ופעילויות נוספות.</p>
+          </div>
+          <div class="p-3 rounded-md bg-background border border-outline flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-expansion-violet-container text-on-expansion-violet-container text-label-sm">הרחבה</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STEP 5: בחירת תוצרים -->
+    <section id="wizard-step-5" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">בחירת תוצרים להפקה</h2>
+        <label class="bg-surface border-2 border-accent rounded-xl p-6 flex items-start gap-4 cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded text-primary focus:ring-primary">
+          <div>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">מערך שיעור</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">תוכנית הוראה מלאה מחולקת לזמנים: פתיחה, הקניה, תרגול וסיכום.</p>
+          </div>
+        </label>
+        <label class="bg-surface border-2 border-accent rounded-xl p-6 flex items-start gap-4 cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded text-primary focus:ring-primary">
+          <div>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">דף עבודה</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">דף תרגול מוכן להדפסה עם שאלות מגוונות ומפתח תשובות למורה.</p>
+          </div>
+        </label>
+        <label class="bg-surface border border-outline rounded-xl p-6 flex items-start gap-4 cursor-pointer">
+          <input type="checkbox" class="mt-1 rounded text-primary focus:ring-primary">
+          <div>
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">מראה לוח (אופציונלי)</h3>
+            <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">סיכום תמציתי של מושגי המפתח והתרשים להקרנה או כתיבה על הלוח.</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Summary Sidebar -->
+      <aside class="lg:col-span-4 bg-surface border border-outline rounded-xl p-6 flex flex-col gap-5 shadow-sm">
+        <h3 class="font-headline text-headline-sm text-primary border-b border-outline pb-3" data-design-text-token="headline-sm">סיכום בחירות</h3>
+        <dl class="flex flex-col gap-3 text-body-sm">
+          <div class="flex justify-between"><dt class="text-on-surface-variant">סוג פעילות:</dt><dd class="font-medium text-primary">שיעור</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">נושא:</dt><dd class="font-medium text-primary">מחזור המים בטבע</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">כיתה ומשך:</dt><dd class="font-medium text-primary">כיתה ה׳ • 45 דקות</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">מקור:</dt><dd class="font-medium text-primary">מחזור_המים.pdf</dd></div>
+          <div class="flex justify-between"><dt class="text-on-surface-variant">הסתמכות:</dt><dd class="font-medium text-secondary">בסיס + הרחבות</dd></div>
+        </dl>
+        <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary font-medium shadow-md hover:bg-accent hover:text-on-accent transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-accent" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">הפיקי תוצרים</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <footer class="pt-6 border-t border-outline flex items-center justify-between">
+      <button type="button" onclick="prevStep()" id="btn-prev" class="px-6 py-2.5 rounded-md border border-outline-variant bg-surface text-primary font-medium hover:bg-surface-container-low cursor-pointer">
+        <span data-design-text-token="label-lg">הקודם</span>
+      </button>
+      <button type="button" onclick="nextStep()" id="btn-next" class="px-6 py-2.5 rounded-md bg-primary text-on-primary font-medium hover:bg-accent hover:text-on-accent transition-colors cursor-pointer">
+        <span data-design-text-token="label-lg">המשך</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    let currentStep = 1;
+    function goToStep(step) {
+      currentStep = step;
+      document.getElementById('step-num').textContent = step;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('wizard-step-' + i).hidden = (i !== step);
+        const btn = document.getElementById('stp-btn-' + i);
+        if (i === step) {
+          btn.classList.add('border-accent', 'text-primary');
+          btn.classList.remove('border-transparent', 'text-on-surface-variant');
+        } else {
+          btn.classList.remove('border-accent', 'text-primary');
+          btn.classList.add('border-transparent', 'text-on-surface-variant');
+        }
+      }
+    }
+    function nextStep() { if (currentStep < 5) goToStep(currentStep + 1); }
+    function prevStep() { if (currentStep > 1) goToStep(currentStep - 1); }
+  </script>
+
+
+</body></html>

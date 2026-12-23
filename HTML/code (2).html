@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>התחברות והרשמה — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Form Side (Right in RTL) -->
+    <main class="lg:col-span-7 flex flex-col justify-between p-8 md:p-16">
+      <header class="flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#1B1F4B"></rect>
+            <path d="M9.5 25V12.5L18 20L26.5 12.5V25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M18 7L19.1 9.9L22 11L19.1 12.1L18 15L16.9 12.1L14 11L16.9 9.9L18 7Z" fill="#C9A24B"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-primary font-bold" data-design-text-token="headline-sm">מיינדו</span>
+        </a>
+        <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">חזרה לדף הבית</span>
+      </header>
+
+      <div class="w-full max-w-md mx-auto my-auto py-8">
+        <div class="bg-surface border border-outline rounded-xl p-8 shadow-md">
+          <!-- Segmented Tabs -->
+          <div class="grid grid-cols-2 p-1 rounded-md bg-surface-container-low border border-outline mb-8" role="tablist">
+            <button id="tab-login" type="button" role="tab" aria-selected="true" onclick="switchAuthTab(&#39;login&#39;)" class="py-2.5 rounded-sm bg-surface text-primary font-medium shadow-sm transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg">התחברות</span>
+            </button>
+            <button id="tab-signup" type="button" role="tab" aria-selected="false" onclick="switchAuthTab(&#39;signup&#39;)" class="py-2.5 rounded-sm text-on-surface-variant hover:text-primary font-medium transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg">הרשמה</span>
+            </button>
+          </div>
+
+          <h1 id="auth-heading" class="font-headline text-headline-md text-primary mb-2" data-design-text-token="headline-md">ברוכה השבה למיינדו</h1>
+          <p class="text-body-sm text-on-surface-variant mb-6" data-design-text-token="body-sm">המשיכי לעבוד על מערכי השיעור ודפי העבודה שלך.</p>
+
+          <form class="flex flex-col gap-5" novalidate>
+            <div id="signup-name-field" hidden>
+              <label class="flex flex-col gap-1.5 w-full">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface font-medium">שם מלא</span>
+                <input type="text" placeholder="לדוגמה: נועה לוי" class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="text-label-md text-on-surface font-medium">כתובת אימייל</span>
+              <input type="email" value="noa.levi@school.org.il" class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" dir="ltr">
+            </label>
+
+            <label class="flex flex-col gap-1.5 w-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface font-medium">סיסמה</span>
+                <a href="#forgot" class="text-label-sm text-secondary hover:text-primary font-medium" data-design-text-token="label-sm">שכחתי סיסמה</a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="auth-password" type="password" value="••••••••••" class="w-full pl-24 pr-3.5 py-2.5 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                <button type="button" onclick="togglePassword()" class="absolute left-3 text-label-sm text-on-surface-variant hover:text-primary font-medium cursor-pointer">
+                  <span id="toggle-pw-label" data-design-text-token="label-sm">הצג סיסמה</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Validation / Error State Example -->
+            <div class="p-3 rounded-md bg-missing-coral-container border border-missing-coral/25 flex items-center gap-2.5" role="alert">
+              <span class="material-symbols-outlined text-missing-coral text-title-md shrink-0" aria-hidden="true">error_outline</span>
+              <span class="text-body-sm text-on-missing-coral-container" data-design-text-token="body-sm">הסיסמה שהוזנה שגויה. נסי שוב או אפסי סיסמה.</span>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary font-body font-medium shadow-sm hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">המשך</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="text-body-sm text-on-surface-variant text-center" data-design-text-token="body-sm">
+        התכנים שלך מוגנים ואינם משמשים לאימון מודלים.
+      </footer>
+    </main>
+
+    <!-- Atmospheric Brand Panel (Left in RTL) -->
+    <aside class="lg:col-span-5 bg-gradient-to-br from-primary via-primary-hover to-secondary text-on-primary p-12 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute top-12 left-12 w-64 h-64 rounded-full bg-accent/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="relative flex items-center gap-2 text-accent">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="text-label-md font-medium" data-design-text-token="label-md">מהדורה פדגוגית</span>
+      </div>
+
+      <blockquote class="relative flex flex-col gap-6 my-auto">
+        <p class="font-headline text-headline-lg text-on-primary text-balance leading-relaxed" data-design-text-token="headline-lg">
+          ״כשהטכנולוגיה מכבדת את חומר המקור של המורה, נותר יותר זמן להוראה עצמה.״
+        </p>
+        <footer class="flex items-center gap-3 pt-4 border-t border-on-primary/15">
+          <div class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></div>
+          <span class="text-body-md text-sidebar-dark-muted" data-design-text-token="body-md">שקיפות מלאה בין מקור, הרחבה ופער מידע</span>
+        </footer>
+      </blockquote>
+
+      <div class="relative flex items-center gap-3 text-body-sm text-sidebar-dark-muted" data-design-text-token="body-sm">
+        <span>MINDO Workspace</span>
+        <span>•</span>
+        <span>מערכת למורות ומורים</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById('tab-login');
+      const signupTab = document.getElementById('tab-signup');
+      const nameField = document.getElementById('signup-name-field');
+      const heading = document.getElementById('auth-heading');
+      if (mode === 'signup') {
+        signupTab.classList.add('bg-surface', 'text-primary', 'shadow-sm');
+        loginTab.classList.remove('bg-surface', 'text-primary', 'shadow-sm');
+        nameField.hidden = false;
+        heading.textContent = 'יצירת חשבון במיינדו';
+      } else {
+        loginTab.classList.add('bg-surface', 'text-primary', 'shadow-sm');
+        signupTab.classList.remove('bg-surface', 'text-primary', 'shadow-sm');
+        nameField.hidden = true;
+        heading.textContent = 'ברוכה השבה למיינדו';
+      }
+    }
+    function togglePassword() {
+      const input = document.getElementById('auth-password');
+      const label = document.getElementById('toggle-pw-label');
+      if (input.type === 'password') {
+        input.type = 'text';
+        label.textContent = 'הסתר סיסמה';
+      } else {
+        input.type = 'password';
+        label.textContent = 'הצג סיסמה';
+      }
+    }
+  </script>
+
+
+</body></html>

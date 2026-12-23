@@ -1,0 +1,78 @@
+import type { Reliance } from '../../shared/schema'
+
+export const MAX_SOURCES = 5
+export const MAX_FILE_BYTES = 25 * 1024 * 1024
+export const MAX_TEXT_CHARS = 150_000
+
+export interface SourceFile {
+  id: string
+  file: File
+  status: 'reading' | 'ready' | 'failed'
+  /** הטקסט שחולץ, אחרי תיקוני המורה */
+  text: string
+  message?: string
+}
+
+export interface Draft {
+  topic: string
+  objectives: string
+  grade: string
+  duration: number
+  files: SourceFile[]
+  text: string
+  /** הבחירה של המורה. בלי מקורות קובע draftReliance */
+  reliance: Reliance
+  lessonPlan: boolean
+  worksheet: boolean
+}
+
+export const emptyDraft: Draft = {
+  topic: '',
+  objectives: '',
+  grade: '',
+  duration: 45,
+  files: [],
+  text: '',
+  reliance: 'source_only',
+  lessonPlan: true,
+  worksheet: true,
+}
+
+/** טקסט מודבק נחשב כמקור אחד */
+export function sourceCount(draft: Pick<Draft, 'files' | 'text'>): number {
+  return draft.files.filter((source) => source.status !== 'failed').length + (draft.text.trim() ? 1 : 0)
+}
+
+/** בלי מקורות אפשר להתבסס רק על הידע של ה-AI */
+export function draftReliance(draft: Pick<Draft, 'files' | 'text' | 'reliance'>): Reliance {
+  return sourceCount(draft) === 0 ? 'ai_only' : draft.reliance
+}
+
+export function fileError(file: { name: string; size: number }): string | null {
+  if (!/\.(pdf|docx)$/i.test(file.name)) return `${file.name}: אפשר להעלות רק קובצי PDF או Word (docx).`
+  if (file.size === 0) return `${file.name}: הקובץ ריק.`
+  if (file.size > MAX_FILE_BYTES) return `${file.name}: הקובץ גדול מ-25MB.`
+  return null
+}
+
+export function totalChars(draft: Pick<Draft, 'files' | 'text'>): number {
+  return draft.files.reduce((sum, source) => sum + source.text.trim().length, draft.text.trim().length)
+}
+
+/** מחזיר הודעת שגיאה לשלב (1 עד 5), או null אם אפשר להמשיך */
+export function stepError(step: number, draft: Draft): string | null {
+  if (step === 2) {
+    if (!draft.topic.trim()) return 'נא למלא את נושא השיעור.'
+    if (!draft.objectives.trim()) return 'נא למלא מטרות למידה.'
+    if (!draft.grade) return 'נא לבחור שכבת גיל.'
+  }
+  if (step === 3) {
+    if (draft.files.some((source) => source.status === 'reading')) return 'נא להמתין לסיום קריאת הקבצים.'
+    if (draft.files.some((source) => source.status === 'failed')) return 'נא להסיר את הקבצים שלא נקראו.'
+    if (draft.files.some((source) => !source.text.trim())) return 'יש קובץ בלי טקסט. נא להשלים או להסיר אותו.'
+    if (sourceCount(draft) > MAX_SOURCES) return `אפשר לצרף עד ${MAX_SOURCES} מקורות.`
+    if (totalChars(draft) > MAX_TEXT_CHARS) return 'הטקסט בכל המקורות יחד ארוך מ-150,000 תווים. נא לקצר.'
+  }
+  if (step === 5 && !draft.lessonPlan && !draft.worksheet) return 'נא לבחור לפחות תוצר אחד.'
+  return null
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לוח בקרה (מובייל) — MINDO</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-30 bg-background/95 backdrop-blur-md border-b border-outline px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#1B1F4B"></rect>
+        <path d="M9.5 25V12.5L18 20L26.5 12.5V25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M18 7L19.1 9.9L22 11L19.1 12.1L18 15L16.9 12.1L14 11L16.9 9.9L18 7Z" fill="#C9A24B"></path>
+      </svg>
+      <span class="font-headline text-headline-sm text-primary font-bold" data-design-text-token="headline-sm">מיינדו</span>
+    </div>
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBo_frOdMs99o7E7n2oHg5DCCXucPgKfqhI_fGkUck78hx-F7VbI2YdAuECRwvcAsePiT7XfsCnkKLIbrvi99NObqkD-W_P2eil-CdEE6L8DRffduk009czE8tdB_R_h4X44Opj00zpwGx4gD5gqIiHruvcWflUsYF00QW5TmCV1LMD_YST2_cyIF8RaD8RWlwViCXXrJyliB4Sd2Wg-G8vhbS0QZLI0RjOS7xwppGj9zx33IHTaSjVbw" alt="נועה לוי" class="w-9 h-9 rounded-full object-cover border border-accent/40">
+  </header>
+
+  <main class="p-4 flex flex-col gap-6">
+    <section class="flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile text-primary" data-design-text-token="headline-lg-mobile">שלום, נועה</h1>
+        <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">מוכנה להכין את השיעור הבא?</p>
+      </div>
+    </section>
+
+    <!-- Primary New Project Card -->
+    <section class="bg-surface border border-accent/40 rounded-xl p-5 shadow-sm flex flex-col gap-4">
+      <div class="flex items-center gap-2 text-on-accent-container">
+        <span class="material-symbols-outlined text-accent" aria-hidden="true">auto_awesome</span>
+        <span class="text-label-sm font-medium" data-design-text-token="label-sm">פרויקט חדש</span>
+      </div>
+      <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">יצירת מערך ודף עבודה</h2>
+      <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">העלי קובץ מקור וקבלי תוצרים מותאמים תוך דקות.</p>
+      <button type="button" class="w-full py-3 rounded-md bg-primary text-on-primary font-medium flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-accent" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">פרויקט חדש</span>
+      </button>
+    </section>
+
+    <!-- Compact Stats Row -->
+    <section class="grid grid-cols-3 gap-3">
+      <div class="bg-surface border border-outline rounded-lg p-3.5 text-center">
+        <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">14</p>
+        <p class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">פרויקטים</p>
+      </div>
+      <div class="bg-surface border border-outline rounded-lg p-3.5 text-center">
+        <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">31</p>
+        <p class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">תוצרים</p>
+      </div>
+      <div class="bg-surface border border-outline rounded-lg p-3.5 text-center">
+        <p class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">11.5</p>
+        <p class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">שעות נחסכו</p>
+      </div>
+    </section>
+
+    <!-- Recent Projects -->
+    <section class="flex flex-col gap-3">
+      <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">המשיכי מאיפה שעצרת</h2>
+      <article class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container text-label-sm" data-design-text-token="label-sm">טיוטה</span>
+          <h3 class="font-title text-title-md text-primary mt-1" data-design-text-token="title-md">מחזור המים בטבע</h3>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">כיתה ה׳ • לפני 15 דקות</p>
+        </div>
+        <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_back</span>
+      </article>
+      <article class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm" data-design-text-token="label-sm">מאושר</span>
+          <h3 class="font-title text-title-md text-primary mt-1" data-design-text-token="title-md">מערכת השמש וכוכבי הלכת</h3>
+          <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">כיתה ו׳ • אתמול</p>
+        </div>
+        <span class="material-symbols-outlined text-primary" aria-hidden="true">arrow_back</span>
+      </article>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md border-t border-outline px-4 py-2 flex items-center justify-around z-30" aria-label="ניווט תחתון">
+    <a href="#home" aria-current="page" class="flex flex-col items-center gap-0.5 text-primary">
+      <span class="material-symbols-outlined text-accent" aria-hidden="true">home</span>
+      <span class="text-label-sm font-medium" data-design-text-token="label-sm">בית</span>
+    </a>
+    <a href="#projects" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined" aria-hidden="true">folder_open</span>
+      <span class="text-label-sm" data-design-text-token="label-sm">פרויקטים</span>
+    </a>
+    <a href="#templates" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined" aria-hidden="true">bookmarks</span>
+      <span class="text-label-sm" data-design-text-token="label-sm">תבניות</span>
+    </a>
+    <a href="#settings" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+      <span class="text-label-sm" data-design-text-token="label-sm">הגדרות</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

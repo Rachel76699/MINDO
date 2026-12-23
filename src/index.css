@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* אסימוני העיצוב מתוך MINDO Editorial Design System */
+@theme {
+  --color-primary: #1b1f4b;
+  --color-primary-hover: #282c59;
+  --color-primary-container: #f1efff;
+  --color-accent: #c9a24b;
+  --color-on-accent: #14152b;
+  --color-accent-container: #fbf6ea;
+  --color-on-accent-container: #634b12;
+  --color-secondary: #6b5bd2;
+  --color-background: #faf8f4;
+  --color-surface: #ffffff;
+  --color-surface-low: #f5f2eb;
+  --color-surface-mid: #efece3;
+  --color-ink: #14152b;
+  --color-muted: #5b5e78;
+  --color-outline: #ece7dd;
+  --color-outline-strong: #d8d1c4;
+  --color-source: #1f8a5b;
+  --color-source-container: #eaf6f0;
+  --color-on-source-container: #145c3d;
+  --color-expansion-container: #f2effe;
+  --color-on-expansion-container: #4430a9;
+  --color-missing: #b83531;
+  --color-missing-container: #fdf0ef;
+  --color-on-missing-container: #9e2a27;
+  --color-sidebar-muted: #bfc2f9;
+
+  --font-sans: "Heebo", sans-serif;
+  --font-headline: "Frank Ruhl Libre", serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+body {
+  @apply min-h-screen bg-background font-sans text-ink antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-headline text-primary;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-5 py-2.5 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-primary text-white hover:enabled:bg-accent hover:enabled:text-on-accent;
+  }
+  a.btn-primary {
+    @apply hover:bg-accent hover:text-on-accent;
+  }
+  .btn-secondary {
+    @apply btn border border-outline-strong bg-surface text-primary hover:border-accent hover:bg-surface-low;
+  }
+  .card {
+    @apply rounded-lg border border-outline bg-surface p-6 shadow-sm;
+  }
+  .field {
+    @apply mt-1.5 w-full rounded-md border border-outline-strong bg-surface px-3.5 py-2.5 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none read-only:bg-surface-low;
+  }
+  .tag-source {
+    @apply rounded-full bg-source-container px-2.5 py-0.5 text-xs font-medium text-on-source-container;
+  }
+  .tag-expansion {
+    @apply rounded-full bg-expansion-container px-2.5 py-0.5 text-xs font-medium text-on-expansion-container;
+  }
+  .tag-missing {
+    @apply rounded-full bg-missing-container px-2.5 py-0.5 text-xs font-medium text-on-missing-container;
+  }
+}
+
+/* ייצוא PDF דרך הדפסת הדפדפן */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    background: white;
+    print-color-adjust: exact;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

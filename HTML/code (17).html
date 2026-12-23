@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מצבי מערכת — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] p-10 antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="max-w-6xl mx-auto flex flex-col gap-10">
+    <header class="border-b border-outline pb-6">
+      <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">מצבי מערכת (System States)</h1>
+      <p class="text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">הודעות מערכת, שלדי טעינה, שגיאות העלאה, חוסר חיבור ודפי שגיאה.</p>
+    </header>
+
+    <!-- No Internet Banner -->
+    <section class="flex flex-col gap-3">
+      <h2 class="font-title text-title-md text-primary" data-design-text-token="title-md">באנר ניתוק אינטרנט</h2>
+      <div class="bg-primary text-on-primary rounded-lg px-5 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-accent" aria-hidden="true">wifi_off</span>
+          <span class="text-body-md" data-design-text-token="body-md">אין חיבור לאינטרנט. השינויים נשמרים מקומית ויסונכרנו כשהחיבור יחזור.</span>
+        </div>
+        <button type="button" class="px-3.5 py-1.5 rounded-md bg-primary-hover text-accent text-label-sm font-medium">ניסיון חוזר</button>
+      </div>
+    </section>
+
+    <!-- Toasts + File Too Large Error -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-primary" data-design-text-token="title-md">התראות צפות (Toasts)</h2>
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface border border-source-emerald/30 shadow-md">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-source-emerald" aria-hidden="true">check_circle</span>
+            <span class="text-body-md text-on-surface" data-design-text-token="body-md">התוצר אושר ומוכן לייצוא PDF</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">close</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface border border-missing-coral/30 shadow-md">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-missing-coral" aria-hidden="true">error</span>
+            <span class="text-body-md text-on-surface" data-design-text-token="body-md">הקובץ גדול מדי (מעל 25MB). נסי לדחוס או לפצל אותו.</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">close</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface border border-secondary/30 shadow-md">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-secondary" aria-hidden="true">info</span>
+            <span class="text-body-md text-on-surface" data-design-text-token="body-md">התבנית נשמרה בספרייה האישית שלך</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">close</span>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div class="flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-primary" data-design-text-token="title-md">שלד טעינה לרשימות (Skeleton)</h2>
+        <div class="bg-surface border border-outline rounded-xl p-6 flex flex-col gap-4 animate-pulse">
+          <div class="flex items-center justify-between">
+            <div class="h-5 w-1/3 rounded-full bg-surface-container"></div>
+            <div class="h-5 w-16 rounded-full bg-surface-container-low"></div>
+          </div>
+          <div class="h-4 w-2/3 rounded-full bg-surface-container-low"></div>
+          <div class="flex gap-2 pt-2">
+            <div class="h-6 w-20 rounded-sm bg-surface-container-low"></div>
+            <div class="h-6 w-20 rounded-sm bg-surface-container-low"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 404 & Generic Error Pages -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-surface border border-outline rounded-xl p-8 text-center flex flex-col items-center gap-3">
+        <span class="font-headline text-display-lg text-accent tabular-nums" data-design-text-token="display-lg">404</span>
+        <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">העמוד שחיפשת לא נמצא</h3>
+        <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ייתכן שהקישור הוסר או שהפרויקט נמחק.</p>
+        <button type="button" class="mt-2 px-5 py-2.5 rounded-md bg-primary text-on-primary text-label-md">חזרה לדף הבית</button>
+      </div>
+
+      <div class="bg-surface border border-outline rounded-xl p-8 text-center flex flex-col items-center gap-3">
+        <span class="w-12 h-12 rounded-full bg-missing-coral-container text-missing-coral flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cloud_off</span>
+        </span>
+        <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">אירעה שגיאה בלתי צפויה</h3>
+        <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">אנחנו עובדים על פתרון הבעיה. אפשר לרענן את העמוד ולנסות שוב.</p>
+        <button type="button" class="mt-2 px-5 py-2.5 rounded-md border border-outline-variant text-primary text-label-md">רענון העמוד</button>
+      </div>
+    </section>
+  </div>
+
+
+
+</body></html>

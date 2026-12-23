@@ -1,0 +1,124 @@
+import { outputNames, taskNames, type OutputContent, type OutputType, type Section } from '../../shared/schema'
+import { editSection } from '../lib/outputs'
+import { Icon } from './ui'
+
+const tags: Record<Section['origin'], [string, string]> = {
+  source: ['tag-source', 'מהמקור'],
+  expansion: ['tag-expansion', 'הרחבה'],
+  missing: ['tag-missing', 'חסר מידע'],
+}
+
+interface Props {
+  type: OutputType
+  content: OutputContent
+  /** כשמועבר, התוצר פתוח לעריכה */
+  onChange?: (content: OutputContent) => void
+  /** האם התשובות למורה נכנסות להדפסה */
+  printAnswers: boolean
+}
+
+export function OutputView({ type, content, onChange, printAnswers }: Props) {
+  return (
+    <article className="card flex flex-col gap-6 rounded-xl p-6 md:p-10 print:gap-4 print:border-0 print:p-0 print:shadow-none">
+      <header className="border-b border-outline pb-4">
+        <p className="text-sm font-medium text-accent">{outputNames[type]}</p>
+        {onChange ? (
+          <input
+            className="field text-2xl font-bold"
+            aria-label="כותרת התוצר"
+            value={content.title}
+            onChange={(e) => onChange({ ...content, title: e.target.value })}
+          />
+        ) : (
+          <h2 className="text-3xl font-bold">{content.title}</h2>
+        )}
+      </header>
+
+      {content.sections.map((section, index) => {
+        const [tagClass, label] = tags[section.origin]
+        const kind = section.kind ?? 'question'
+        const hasAnswer = kind === 'question' || kind === 'completion'
+        const words = section.words?.filter((word) => word.trim()) ?? []
+        const edit = (patch: Partial<Section>) => onChange?.(editSection(content, index, patch))
+        return (
+          <section key={index} className={`rounded-lg p-4 print:p-0 ${section.origin === 'missing' ? 'bg-missing-container print:p-3' : ''}`}>
+            {type === 'worksheet' && section.kind && <p className="mb-1 text-sm font-medium text-accent print:break-after-avoid">{taskNames[section.kind]}</p>}
+            <div className="flex items-start justify-between gap-3 print:break-after-avoid">
+              {onChange ? (
+                <input className="field mt-0 font-medium" aria-label="כותרת הקטע" value={section.heading} onChange={(e) => edit({ heading: e.target.value })} />
+              ) : (
+                <h3 className="text-xl">
+                  {index + 1}. {section.heading}
+                  {section.minutes ? ` (${section.minutes} דקות)` : ''}
+                </h3>
+              )}
+              <div className="flex shrink-0 gap-1.5">
+                <span className={tagClass}>{label}</span>
+                {section.edited && <span className="rounded-full bg-accent-container px-2.5 py-0.5 text-xs font-medium text-on-accent-container">נערך</span>}
+              </div>
+            </div>
+
+            {onChange ? (
+              <div className="mt-2 flex flex-col gap-2">
+                <textarea className="field field-sizing-content min-h-24" aria-label="תוכן הקטע" value={section.body} onChange={(e) => edit({ body: e.target.value })} />
+                {section.minutes !== undefined && (
+                  <label className="text-sm">
+                    משך בדקות
+                    <input type="number" min={0} className="field w-24" value={section.minutes} onChange={(e) => edit({ minutes: Math.max(0, Math.round(Number(e.target.value))) })} />
+                  </label>
+                )}
+                {kind === 'completion' && (
+                  <label className="text-sm">
+                    מחסן מילים (מילה או צירוף בכל שורה)
+                    <textarea className="field field-sizing-content" value={section.words?.join('\n') ?? ''} onChange={(e) => edit({ words: e.target.value.split('\n') })} />
+                  </label>
+                )}
+                {hasAnswer && section.answer !== undefined && (
+                  <label className="text-sm">
+                    תשובה למורה
+                    <textarea className="field field-sizing-content" value={section.answer} onChange={(e) => edit({ answer: e.target.value })} />
+                  </label>
+                )}
+                <button
+                  type="button"
+                  className="flex cursor-pointer items-center gap-1 self-start text-sm text-missing disabled:opacity-40"
+                  disabled={content.sections.length === 1}
+                  onClick={() => confirm('למחוק את הקטע?') && onChange({ ...content, sections: content.sections.filter((_, i) => i !== index) })}
+                >
+                  <Icon name="delete" /> מחיקת הקטע
+                </button>
+              </div>
+            ) : (
+              <>
+                {words.length > 0 && (
+                  <div className="mt-3 rounded-md border border-outline-strong p-3 print:break-inside-avoid">
+                    <strong className="text-sm">מחסן מילים</strong>
+                    <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1">
+                      {words.map((word, i) => <li key={i}>{word}</li>)}
+                    </ul>
+                  </div>
+                )}
+                <p className={`mt-2 whitespace-pre-wrap ${kind === 'completion' ? 'leading-loose' : 'leading-relaxed'}`}>{section.body}</p>
+                {section.answer && (
+                  <p className={`mt-3 rounded-md bg-surface-low p-3 text-sm whitespace-pre-wrap ${printAnswers ? '' : 'print:hidden'}`}>
+                    <strong>תשובה למורה:</strong> {section.answer}
+                  </p>
+                )}
+                {/* מקום לכתיבה בדף המודפס */}
+                {type === 'worksheet' && !printAnswers && kind === 'question' && section.origin !== 'missing' && (
+                  <div aria-hidden className="hidden print:block">
+                    {[1, 2, 3].map((line) => (
+                      <div key={line} className="h-8 border-b border-dotted border-muted" />
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        )
+      })}
+
+      <footer className="border-t border-outline pt-4 text-sm text-muted">התוכן הופק בסיוע AI. יש לבדוק אותו לפני שימוש.</footer>
+    </article>
+  )
+}

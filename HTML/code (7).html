@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>הפרויקטים שלי — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Right RTL Sidebar -->
+    <aside class="w-64 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between p-6 shrink-0 border-l border-outline/10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <a href="#home" class="flex items-center gap-3">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#282C59"></rect>
+            <path d="M9.5 25V12.5L18 20L26.5 12.5V25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M18 7L19.1 9.9L22 11L19.1 12.1L18 15L16.9 12.1L14 11L16.9 9.9L18 7Z" fill="#C9A24B"></path>
+          </svg>
+          <div class="flex items-baseline gap-2">
+            <span class="font-headline text-headline-sm text-on-primary font-bold" data-design-text-token="headline-sm">מיינדו</span>
+            <span class="text-label-sm text-accent" data-design-text-token="label-sm">MINDO</span>
+          </div>
+        </a>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-accent text-on-accent font-medium shadow-sm hover:bg-surface hover:text-primary transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">פרויקט חדש</span>
+        </button>
+
+        <nav class="flex flex-col gap-1.5" aria-label="תפריט ראשי">
+          <a href="#dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sidebar-dark-muted hover:bg-primary-hover hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">דף הבית</span>
+          </a>
+          <a href="#projects" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary-hover text-on-primary border-r-2 border-accent">
+            <span class="material-symbols-outlined text-accent" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">הפרויקטים שלי</span>
+          </a>
+          <a href="#templates" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sidebar-dark-muted hover:bg-primary-hover hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">bookmarks</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">תבניות</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sidebar-dark-muted hover:bg-primary-hover hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">הגדרות</span>
+          </a>
+          <a href="#admin" class="flex items-center justify-between px-3.5 py-2.5 rounded-md text-sidebar-dark-muted hover:bg-primary-hover hover:text-on-primary transition-colors mt-2 border-t border-on-primary/10 pt-4">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">ניהול</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary-hover text-accent text-label-sm" data-design-text-token="label-sm">שלב ב׳</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-on-primary/15 flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBo_frOdMs99o7E7n2oHg5DCCXucPgKfqhI_fGkUck78hx-F7VbI2YdAuECRwvcAsePiT7XfsCnkKLIbrvi99NObqkD-W_P2eil-CdEE6L8DRffduk009czE8tdB_R_h4X44Opj00zpwGx4gD5gqIiHruvcWflUsYF00QW5TmCV1LMD_YST2_cyIF8RaD8RWlwViCXXrJyliB4Sd2Wg-G8vhbS0QZLI0RjOS7xwppGj9zx33IHTaSjVbw" alt="נועה לוי" class="w-10 h-10 rounded-full object-cover border border-accent/40 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-lg text-on-primary font-medium" data-design-text-token="label-lg">נועה לוי</p>
+          <p class="text-body-sm text-sidebar-dark-muted" data-design-text-token="body-sm">מורה למדעים • כיתות ה׳–ו׳</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-10 max-w-6xl mx-auto flex flex-col gap-8">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">הפרויקטים שלי</h1>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">כל מערכי השיעור, דפי העבודה והחומרים השמורים שלך.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleEmptyState()" class="px-4 py-2 rounded-md border border-outline-variant bg-surface text-label-md text-on-surface-variant hover:text-primary cursor-pointer">
+            <span data-design-text-token="label-md">תצוגת מצב ריק</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search, Filters, Grid/List Toggle & Sort -->
+      <section class="bg-surface border border-outline rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="relative flex-1 min-w-64">
+          <span class="material-symbols-outlined absolute right-3.5 top-2.5 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="חיפוש לפי כותרת, נושא או קובץ מקור..." class="w-full pr-10 pl-3.5 py-2 rounded-md bg-background border border-outline text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <select aria-label="סינון לפי סוג" class="px-3.5 py-2 rounded-md bg-background border border-outline text-label-md text-on-surface">
+            <option>כל הסוגים</option>
+            <option>מערך שיעור</option>
+            <option>דף עבודה</option>
+          </select>
+          <select aria-label="סינון לפי תאריך" class="px-3.5 py-2 rounded-md bg-background border border-outline text-label-md text-on-surface">
+            <option>החודש האחרון</option>
+            <option>השבוע האחרון</option>
+            <option>כל הזמנים</option>
+          </select>
+          <select aria-label="מיון" class="px-3.5 py-2 rounded-md bg-background border border-outline text-label-md text-on-surface">
+            <option>מיון: נערך לאחרונה</option>
+            <option>מיון: א–ת</option>
+          </select>
+          <div class="inline-flex rounded-md border border-outline bg-background p-0.5">
+            <button type="button" aria-label="תצוגת רשת" class="p-1.5 rounded-sm bg-surface text-primary shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+            </button>
+            <button type="button" aria-label="תצוגת רשימה" class="p-1.5 rounded-sm text-on-surface-variant hover:text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_list</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Grid -->
+      <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Project Card 1 (with open 3-dot menu example) -->
+        <article class="bg-surface border border-outline rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 relative h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container text-label-sm font-medium" data-design-text-token="label-sm">טיוטה</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm" data-design-text-token="label-sm">כיתה ה׳</span>
+              </div>
+              <button type="button" aria-label="תפריט פעולות" class="w-8 h-8 rounded-md hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">מחזור המים בטבע</h2>
+              <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">מדעי הטבע • נערך ב-19 בדצמבר 2026</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">מערך שיעור</span>
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">דף עבודה</span>
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">מראה לוח</span>
+            </div>
+          </div>
+
+          <!-- Dropdown menu preview -->
+          <div class="bg-surface/95 backdrop-blur-md border border-outline rounded-lg shadow-lg p-1.5 flex flex-col gap-0.5">
+            <button type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-sm hover:bg-surface-container-low text-label-md text-on-surface text-right">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-md">המשך עריכה</span>
+            </button>
+            <button type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-sm hover:bg-surface-container-low text-label-md text-on-surface text-right">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md">שכפול</span>
+            </button>
+            <button type="button" class="flex items-center gap-2.5 px-3 py-2 rounded-sm hover:bg-surface-container-low text-label-md text-on-surface text-right">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_add</span>
+              <span data-design-text-token="label-md">שמירה כתבנית</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;delete-modal&#39;).hidden = false" class="flex items-center gap-2.5 px-3 py-2 rounded-sm hover:bg-missing-coral-container text-label-md text-missing-coral text-right cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md">מחיקה</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project Card 2 -->
+        <article class="bg-surface border border-outline rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm font-medium" data-design-text-token="label-sm">מאושר</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm" data-design-text-token="label-sm">כיתה ו׳</span>
+              </div>
+              <button type="button" aria-label="תפריט פעולות" class="w-8 h-8 rounded-md hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">מערכת השמש וכוכבי הלכת</h2>
+              <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">אסטרונומיה • נערך ב-18 בדצמבר 2026</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">מערך שיעור</span>
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">מראה לוח</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-outline flex items-center justify-between text-label-md text-primary font-medium">
+            <span data-design-text-token="label-md">פתיחת פרויקט</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </div>
+        </article>
+
+        <!-- Project Card 3 -->
+        <article class="bg-surface border border-outline rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm font-medium" data-design-text-token="label-sm">מאושר</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-sm" data-design-text-token="label-sm">כיתה ה׳</span>
+              </div>
+              <button type="button" aria-label="תפריט פעולות" class="w-8 h-8 rounded-md hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+              </button>
+            </div>
+            <div>
+              <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">פוטוסינתזה ונשימת הצמח</h2>
+              <p class="text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">ביולוגיה • נערך ב-12 בדצמבר 2026</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">מערך שיעור</span>
+              <span class="px-2.5 py-1 rounded-sm bg-background border border-outline text-label-sm text-on-surface" data-design-text-token="label-sm">דף עבודה</span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-outline flex items-center justify-between text-label-md text-primary font-medium">
+            <span data-design-text-token="label-md">פתיחת פרויקט</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Empty State (toggled) -->
+      <section id="empty-state" hidden class="bg-surface border border-outline rounded-xl p-12 text-center flex flex-col items-center gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoVicto_xA5NkoDs2DoXCNKhmpyjoUuH94mYpquRPJ0URxa40Rg-RtlYljN7z0A1hNeeFFGz0JYPWUughT-IGdniRWaMxZzkWz6cchPwgdxP6ZcsBzdqVMMo6yKsoqknNXnZP1u-wRd76GMTKM-ejxNH0zVQv64ogMa63yunW2ZP1dw5gF-3X89KzD2eKX22pBlXrcZT6fjrI6aTJX-WDGTEQ8orV1ubX-PmiPObzK1cLOZ3OAUMIVnNxOe61Iqwt6y9P7_PA" alt="מחברת פתוחה" class="w-56 h-40 object-cover rounded-lg">
+        <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">עדיין אין לך פרויקטים שמורים</h2>
+        <p class="text-body-md text-on-surface-variant max-w-md" data-design-text-token="body-md">העלי את חומר המקור הראשון שלך וצרי מערך שיעור ודף עבודה מותאמים לכיתה.</p>
+        <button type="button" class="px-6 py-3 rounded-md bg-primary text-on-primary font-medium hover:bg-accent hover:text-on-accent transition-colors">
+          <span data-design-text-token="label-lg">יצירת פרויקט ראשון</span>
+        </button>
+      </section>
+
+      <!-- Delete Confirmation Modal Preview -->
+      <section id="delete-modal" class="bg-surface/95 backdrop-blur-md border border-missing-coral/30 rounded-xl p-6 shadow-xl max-w-md flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-missing-coral-container text-missing-coral flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">delete_forever</span>
+          </span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">מחיקת הפרויקט?</h3>
+        </div>
+        <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          הפרויקט ״מחזור המים בטבע״ וכל התוצרים שבתוכו יימחקו לצמיתות. לא ניתן לשחזר פעולה זו.
+        </p>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;delete-modal&#39;).hidden = true" class="px-4 py-2 rounded-md border border-outline-variant text-label-md text-on-surface cursor-pointer">
+            <span data-design-text-token="label-md">ביטול</span>
+          </button>
+          <button type="button" class="px-4 py-2 rounded-md bg-missing-coral text-on-missing-coral text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">מחיקה סופית</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleEmptyState() {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('empty-state');
+      const showEmpty = empty.hidden;
+      empty.hidden = !showEmpty;
+      grid.hidden = showEmpty;
+    }
+  </script>
+
+
+</body></html>

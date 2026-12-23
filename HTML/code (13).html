@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>תצוגת דף עבודה — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Editor Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="#projects" aria-label="חזרה" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">מחזור המים בטבע — כיתה ה׳</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm font-medium">מאושר</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-surface-container-low border border-outline cursor-pointer">
+          <input type="checkbox" checked onchange="toggleAnswers(this.checked)" class="rounded text-primary focus:ring-primary">
+          <span class="text-label-md text-primary font-medium" data-design-text-token="label-md">הצגת מפתח תשובות</span>
+        </label>
+        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-on-primary text-label-md font-medium hover:bg-accent hover:text-on-accent transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-md">ייצוא PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-3 pt-2 border-t border-outline flex items-center gap-2">
+      <button type="button" class="px-4 py-2 rounded-md text-on-surface-variant hover:text-primary font-medium text-label-lg">מערך שיעור</button>
+      <button type="button" class="px-4 py-2 rounded-md bg-primary-container text-primary font-medium text-label-lg">דף עבודה</button>
+      <button type="button" class="px-4 py-2 rounded-md text-on-surface-variant hover:text-primary font-medium text-label-lg">מראה לוח</button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto p-8">
+    <!-- Printable A4 Worksheet Canvas -->
+    <article class="bg-surface border border-outline rounded-xl shadow-lg p-12 flex flex-col gap-8">
+      <!-- Print Header: Name, Date, Class -->
+      <header class="border-b-2 border-primary pb-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-label-sm text-on-surface-variant" data-design-text-token="label-sm">דף עבודה לתלמיד • מדעי הטבע</span>
+            <h2 class="font-headline text-headline-lg text-primary mt-1" data-design-text-token="headline-lg">מחזור המים בטבע</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-surface-container-low border border-outline text-label-sm text-on-surface-variant">כיתה ה׳</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 pt-2 text-body-md text-on-surface">
+          <div class="border-b border-outline-variant pb-1.5">שם התלמיד/ה: _______________</div>
+          <div class="border-b border-outline-variant pb-1.5">כיתה: _________</div>
+          <div class="border-b border-outline-variant pb-1.5">תאריך: ___ / ___ / 2026</div>
+        </div>
+      </header>
+
+      <!-- Question 1: Multiple Choice -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">1. מהו מקור האנרגיה העיקרי המניע את תהליך ההתאדות במחזור המים?</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm shrink-0">מהמקור</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pr-4 text-body-md text-on-surface">
+          <label class="flex items-center gap-2"><span class="w-4 h-4 rounded-full border border-outline-variant inline-block"></span> א. רוח הים</label>
+          <label class="flex items-center gap-2 font-semibold text-source-emerald"><span class="w-4 h-4 rounded-full border-2 border-source-emerald bg-source-emerald-container inline-block"></span> ב. קרינת השמש</label>
+          <label class="flex items-center gap-2"><span class="w-4 h-4 rounded-full border border-outline-variant inline-block"></span> ג. גאות ושפל</label>
+          <label class="flex items-center gap-2"><span class="w-4 h-4 rounded-full border border-outline-variant inline-block"></span> ד. כוח המשיכה</label>
+        </div>
+        <div class="answer-key p-3 rounded-md bg-source-emerald-container/60 border border-source-emerald/20 text-body-sm text-on-source-emerald-container">
+          <strong>מפתח תשובות:</strong> ב. קרינת השמש מחממת את פני המים וגורמת להתאדות.
+        </div>
+      </section>
+
+      <!-- Question 2: Fill in the blank -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">2. השלימו את המשפט הבא בעזרת בנק המילים (עיבוי, משקעים, התאדות):</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container text-label-sm shrink-0">מהמקור</span>
+        </div>
+        <p class="text-body-lg text-on-surface pr-4 leading-loose" data-design-text-token="body-lg">
+          כאשר אדי המים עולים לשכבות הקרות של האטמוספרה, הם מתקררים והופכים חזרה לטיפות מים זעירות בתהליך הנקרא _____________, וכך נוצרים עננים.
+        </p>
+        <div class="answer-key p-3 rounded-md bg-source-emerald-container/60 border border-source-emerald/20 text-body-sm text-on-source-emerald-container">
+          <strong>מפתח תשובות:</strong> עיבוי.
+        </div>
+      </section>
+
+      <!-- Question 3: Short Answer -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">3. הסבירו במילים שלכם: כיצד קשור הניסוי עם הצנצנת והקרח שראינו בכיתה להיווצרות גשם?</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-expansion-violet-container text-on-expansion-violet-container text-label-sm shrink-0">הרחבה</span>
+        </div>
+        <div class="pr-4 flex flex-col gap-5 pt-2">
+          <div class="border-b border-outline-variant h-6"></div>
+          <div class="border-b border-outline-variant h-6"></div>
+          <div class="border-b border-outline-variant h-6"></div>
+        </div>
+        <div class="answer-key p-3 rounded-md bg-expansion-violet-container/60 border border-expansion-violet/20 text-body-sm text-on-expansion-violet-container">
+          <strong>מפתח תשובות:</strong> הקרח שעל המכסה מדמה את האוויר הקר באטמוספרה; כשהאדים החמים פוגשים אותו הם מתעבים לטיפות כבדות הנופלות מטה כגשם.
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    function toggleAnswers(show) {
+      document.querySelectorAll('.answer-key').forEach(el => {
+        el.hidden = !show;
+      });
+    }
+  </script>
+
+
+</body></html>

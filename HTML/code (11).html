@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סביבת עבודה ועריכה — MINDO (מיינדו)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivory-ground': '#FAF8F4',
+        'paper-white': '#FFFFFF',
+        'hairline-border': '#ECE7DD',
+        'border-strong': '#D8D1C4',
+        'primary': '#1B1F4B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#282C59',
+        'primary-container': '#F1EFFF',
+        'on-primary-container': '#1B1F4B',
+        'accent': '#C9A24B',
+        'on-accent': '#14152B',
+        'accent-container': '#FBF6EA',
+        'on-accent-container': '#634B12',
+        'secondary': '#6B5BD2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFE',
+        'on-secondary-container': '#4430A9',
+        'background': '#FAF8F4',
+        'on-background': '#14152B',
+        'surface': '#FFFFFF',
+        'on-surface': '#14152B',
+        'on-surface-variant': '#5B5E78',
+        'surface-container-low': '#F5F2EB',
+        'surface-container': '#EFECE3',
+        'surface-container-high': '#E6E1D6',
+        'outline': '#ECE7DD',
+        'outline-variant': '#D8D1C4',
+        'source-emerald': '#1F8A5B',
+        'on-source-emerald': '#0C0C0C',
+        'source-emerald-container': '#EAF6F0',
+        'on-source-emerald-container': '#145C3D',
+        'expansion-violet': '#6B5BD2',
+        'on-expansion-violet': '#FFFFFF',
+        'expansion-violet-container': '#F2EFFE',
+        'on-expansion-violet-container': '#4430A9',
+        'missing-coral': '#B83531',
+        'on-missing-coral': '#FFFFFF',
+        'missing-coral-accent': '#D9534F',
+        'missing-coral-container': '#FDF0EF',
+        'on-missing-coral-container': '#9E2A27',
+        'sidebar-dark': '#1B1F4B',
+        'on-sidebar-dark': '#FFFFFF',
+        'sidebar-dark-muted': '#BFC2F9',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'headline': ['"Frank Ruhl Libre"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'wght' 300; display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Editor Top Bar -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-outline px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <!-- Right: Back + Editable Title + Status + Autosave -->
+      <div class="flex items-center gap-3">
+        <a href="#projects" aria-label="חזרה לפרויקטים" class="w-9 h-9 rounded-md border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <input type="text" value="מחזור המים בטבע — כיתה ה׳" aria-label="כותרת הפרויקט" class="font-headline text-headline-sm text-primary bg-transparent border-0 border-b border-transparent hover:border-outline-variant focus:border-accent focus:ring-0 px-1 py-0.5 w-72">
+          <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container text-label-sm font-medium" data-design-text-token="label-sm">טיוטה</span>
+          <span class="text-body-sm text-on-surface-variant flex items-center gap-1" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-body-sm text-source-emerald" aria-hidden="true">cloud_done</span>
+            נשמר לפני רגע
+          </span>
+        </div>
+      </div>
+
+      <!-- Left: Actions -->
+      <div class="flex items-center gap-2.5 relative">
+        <div class="relative">
+          <button type="button" onclick="document.getElementById(&#39;regen-menu&#39;).hidden = !document.getElementById(&#39;regen-menu&#39;).hidden" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-secondary text-label-md font-medium hover:border-secondary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md">יצירה מחדש</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="regen-menu" hidden class="absolute left-0 mt-1 w-48 bg-surface/95 backdrop-blur-md border border-outline rounded-lg shadow-lg p-1.5 z-40 flex flex-col">
+            <button type="button" onclick="document.getElementById(&#39;regen-modal&#39;).hidden = false; document.getElementById(&#39;regen-menu&#39;).hidden = true" class="px-3 py-2 text-right text-label-md hover:bg-surface-container-low rounded-sm">יצירה מחדש לכל התוצר</button>
+            <button type="button" onclick="document.getElementById(&#39;regen-modal&#39;).hidden = false; document.getElementById(&#39;regen-menu&#39;).hidden = true" class="px-3 py-2 text-right text-label-md hover:bg-surface-container-low rounded-sm">יצירה מחדש למקטע נבחר</button>
+          </div>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-primary text-label-md font-medium hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          <span data-design-text-token="label-md">הדפסה</span>
+        </button>
+
+        <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-outline-variant bg-surface text-primary text-label-md font-medium hover:bg-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span data-design-text-token="label-md">ייצוא PDF</span>
+        </button>
+
+        <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-on-primary text-label-md font-medium shadow-sm hover:bg-accent hover:text-on-accent transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md">אישור התוצר</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Output Tabs -->
+    <div class="max-w-7xl mx-auto mt-3 pt-2 border-t border-outline flex items-center justify-between">
+      <div class="flex items-center gap-2" role="tablist">
+        <button type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-md bg-primary-container text-primary font-medium text-label-lg">
+          <span data-design-text-token="label-lg">מערך שיעור</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md text-on-surface-variant hover:text-primary font-medium text-label-lg">
+          <span data-design-text-token="label-lg">דף עבודה</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md text-on-surface-variant hover:text-primary font-medium text-label-lg">
+          <span data-design-text-token="label-lg">מראה לוח</span>
+        </button>
+      </div>
+      <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">45 דקות • כיתה ה׳</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace Split: Center A4 Paper Canvas + Left Inspector Panel -->
+  <div class="flex-1 max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Center: Rich Text Toolbar + A4 Paper Document Canvas -->
+    <main class="lg:col-span-8 flex flex-col gap-4">
+      <!-- Rich Text Editor Toolbar -->
+      <div class="bg-surface border border-outline rounded-lg px-4 py-2 flex flex-wrap items-center gap-1 shadow-sm">
+        <button type="button" aria-label="כותרת" class="px-2.5 py-1.5 rounded-sm hover:bg-surface-container-low text-label-md font-semibold text-primary">H1</button>
+        <button type="button" aria-label="כותרת משנה" class="px-2.5 py-1.5 rounded-sm hover:bg-surface-container-low text-label-md font-semibold text-on-surface-variant">H2</button>
+        <span class="w-px h-5 bg-outline mx-1"></span>
+        <button type="button" aria-label="הדגשה" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_bold</span></button>
+        <button type="button" aria-label="נטוי" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_italic</span></button>
+        <button type="button" aria-label="רשימת תבליטים" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_bulleted</span></button>
+        <button type="button" aria-label="רשימה ממוספרת" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_numbered</span></button>
+        <span class="w-px h-5 bg-outline mx-1"></span>
+        <button type="button" aria-label="יישור לימין" class="p-1.5 rounded-sm bg-surface-container-low text-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_right</span></button>
+        <button type="button" aria-label="יישור למרכז" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">format_align_center</span></button>
+        <span class="w-px h-5 bg-outline mx-1"></span>
+        <button type="button" aria-label="ביטול פעולה" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span></button>
+        <button type="button" aria-label="ביצוע מחדש" class="p-1.5 rounded-sm hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">redo</span></button>
+      </div>
+
+      <!-- A4 Paper-Like Document Canvas -->
+      <article class="bg-surface border border-outline rounded-xl shadow-lg p-10 md:p-12 flex flex-col gap-7">
+        <header class="border-b border-outline pb-6 flex flex-col gap-2">
+          <span class="text-label-md text-accent font-medium" data-design-text-token="label-md">מערך שיעור • מדעי הטבע</span>
+          <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">מחזור המים בטבע</h2>
+          <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">שכבת גיל: כיתה ה׳ • משך השיעור: 45 דקות</p>
+        </header>
+
+        <!-- Section 1: From Source -->
+        <section class="flex flex-col gap-2.5 p-4 rounded-lg hover:bg-background/60 transition-colors border border-transparent hover:border-outline">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">1. פתיחה והכרת שלב ההתאדות (10 דקות)</h3>
+            <span data-component-id="chip-source-emerald" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-source-emerald-container text-on-source-emerald-container border border-source-emerald/20 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-source-emerald" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="text-label-sm font-medium">מהמקור</span>
+            </span>
+          </div>
+          <p class="text-body-lg text-on-surface leading-relaxed" data-design-text-token="body-lg">
+            המורה פותחת בדיון קצר: לאן נעלמת שלולית מים ביום שמשי? על פי חומר המקור, קרינת השמש מחממת את המים בימים, באגמים ובנחלים וגורמת להם להפוך מנוזל לגז (אדי מים) העולה אל האטמוספרה.
+          </p>
+        </section>
+
+        <!-- Visual Diagram -->
+        <figure class="rounded-lg overflow-hidden border border-outline bg-background">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4nFeeY4OiDZROmuTmNg3jnBr-jmKnLM1jVpQ5mM7qWYrILVTPn4WTIoY7himUdxn70T5vnbI3lQHANkstgBztszAHEZHwN1m2J3T78mBn4-39rxppCw18zsesibzngLUkSJ9TjzrEz1IgFOFgkMU01w-zWNHm-gJ-3u7nLQTvFcWlTrbBGA8JmUxDAizGnPsnmj6NzQE6Lc2C2Nu6Ia6AT0uZiVvxSWSWOOHnietrSIttR_IbUajpshr4lbwL" alt="תרשים מחזור המים בטבע" class="w-full h-56 object-cover">
+          <figcaption class="px-4 py-2 text-body-sm text-on-surface-variant border-t border-outline" data-design-text-token="body-sm">תרשים עזר להקרנה בכיתה: התאדות, עיבוי, משקעים ונגר עילי.</figcaption>
+        </figure>
+
+        <!-- Section 2: Expansion -->
+        <section class="flex flex-col gap-2.5 p-4 rounded-lg bg-secondary-container/25 border border-expansion-violet/20">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">2. הדגמה פעילה: יצירת ענן בצנצנת (15 דקות)</h3>
+            <span data-component-id="chip-expansion-violet" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-expansion-violet-container text-on-expansion-violet-container border border-expansion-violet/20 shrink-0">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="text-label-sm font-medium">הרחבה</span>
+            </span>
+          </div>
+          <p class="text-body-lg text-on-surface leading-relaxed" data-design-text-token="body-lg">
+            הצעה לפעילות חווייתית: מוזגים מים חמימים לצנצנת זכוכית שקופה, מניחים מכסה הפוך ועליו קוביות קרח. התלמידים צופים באדים המתקררים והופכים לטיפות מים זעירות על דפנות הצנצנת (עיבוי).
+          </p>
+        </section>
+
+        <!-- Section 3: Missing Information Coral Alert Block -->
+        <section class="flex flex-col gap-2.5 p-5 rounded-lg bg-missing-coral-container border border-missing-coral/30">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline text-headline-sm text-on-missing-coral-container" data-design-text-token="headline-sm">3. השפעת זיהום מים על המחזור (10 דקות)</h3>
+            <span data-component-id="chip-missing-coral" data-component-type="chip" data-component-variant="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface text-on-missing-coral-container border border-missing-coral/30 shrink-0">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">error_outline</span>
+              <span data-design-text-token="label-sm" class="text-label-sm font-medium">חסר מידע</span>
+            </span>
+          </div>
+          <p class="text-body-md text-on-missing-coral-container font-medium" data-design-text-token="body-md">
+            בחומר שסיפקת אין מספיק מידע על חלק זה. הוסיפי חומר או עברי למצב &#39;בסיס + הרחבות&#39;.
+          </p>
+        </section>
+
+        <!-- AI Disclaimer Footer Note -->
+        <footer class="pt-5 border-t border-outline text-body-sm text-on-surface-variant flex items-center gap-2" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">info</span>
+          <span>התוכן הופק על ידי AI ומוצג כטיוטה. יש לבדוק ולאשר לפני שימוש.</span>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Left Side Panel (Collapsible): פרטי הפרויקט -->
+    <aside class="lg:col-span-4 flex flex-col gap-5 sticky top-28">
+      <!-- Outdated Warning Banner -->
+      <div class="bg-accent-container border border-accent/40 rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-on-accent-container shrink-0" aria-hidden="true">warning</span>
+          <p class="text-body-sm text-on-accent-container font-medium" data-design-text-token="body-sm">
+            המטרות או המקורות השתנו, ייתכן שהתוצרים אינם מעודכנים
+          </p>
+        </div>
+        <button type="button" class="self-start px-3.5 py-1.5 rounded-md bg-primary text-on-primary text-label-sm font-medium hover:bg-accent hover:text-on-accent transition-colors">
+          יצירה מחדש
+        </button>
+      </div>
+
+      <!-- Project Details Card -->
+      <section class="bg-surface border border-outline rounded-xl p-6 shadow-sm flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-outline pb-3">
+          <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">פרטי הפרויקט</h2>
+          <button type="button" aria-label="כווץ פרטים" class="text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+        </div>
+
+        <dl class="flex flex-col gap-3 text-body-sm">
+          <div>
+            <dt class="text-on-surface-variant">מטרות למידה</dt>
+            <dd class="text-on-surface font-medium mt-0.5">היכרות עם מצבי הצבירה של המים, התאדות, עיבוי ומשקעים.</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">שכבת גיל:</dt>
+            <dd class="text-primary font-medium">כיתה ה׳</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">משך השיעור:</dt>
+            <dd class="text-primary font-medium tabular-nums">45 דקות</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">מידת הסתמכות:</dt>
+            <dd class="text-secondary font-medium">בסיס + הרחבות</dd>
+          </div>
+        </dl>
+
+        <div class="pt-4 border-t border-outline flex flex-col gap-2">
+          <span class="text-label-md text-primary font-medium" data-design-text-token="label-md">חומרי מקור בשימוש</span>
+          <div class="flex items-center justify-between p-2.5 rounded-md bg-background border border-outline">
+            <span class="text-body-sm text-on-surface font-medium">מחזור_המים.pdf</span>
+            <a href="#source" class="text-label-sm text-secondary hover:underline font-medium">הצג מקור</a>
+          </div>
+        </div>
+
+        <!-- Legend (מקרא) -->
+        <div class="pt-4 border-t border-outline flex flex-col gap-2.5">
+          <span class="text-label-md text-primary font-medium" data-design-text-token="label-md">מקרא תגיות מקור</span>
+          <div class="flex items-center gap-2 text-body-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-source-emerald shrink-0"></span>
+            <span class="font-medium text-on-surface">מהמקור:</span>
+            <span class="text-on-surface-variant">מידע ישיר מהקובץ שלך</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-expansion-violet shrink-0"></span>
+            <span class="font-medium text-on-surface">הרחבה:</span>
+            <span class="text-on-surface-variant">תוספת פדגוגית של AI</span>
+          </div>
+          <div class="flex items-center gap-2 text-body-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-missing-coral-accent shrink-0"></span>
+            <span class="font-medium text-on-surface">חסר מידע:</span>
+            <span class="text-on-surface-variant">נדרש מקור נוסף</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Regenerate Confirmation Dialog -->
+      <section id="regen-modal" class="bg-surface/95 backdrop-blur-md border border-missing-coral/30 rounded-xl p-5 shadow-lg flex flex-col gap-3">
+        <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">אישור יצירה מחדש</h3>
+        <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">יצירה מחדש עלולה לדרוס עריכות ידניות. להמשיך?</p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="document.getElementById(&#39;regen-modal&#39;).hidden = true" class="px-3.5 py-1.5 rounded-md border border-outline-variant text-label-sm cursor-pointer">ביטול</button>
+          <button type="button" class="px-3.5 py-1.5 rounded-md bg-missing-coral text-on-missing-coral text-label-sm cursor-pointer">כן, הפיקי מחדש</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+
+
+</body></html>
