@@ -3,6 +3,7 @@ import { draftReliance, emptyDraft, fileError, MAX_FILE_BYTES, stepError } from 
 
 const source = (name: string, status: 'reading' | 'ready' | 'failed' = 'ready', text = 'x') => ({
   id: name,
+  name,
   file: new File(['x'], name),
   status,
   text,

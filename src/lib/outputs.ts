@@ -24,6 +24,10 @@ export function editSection(content: OutputContent, index: number, patch: Partia
   }
 }
 
+/** הפרטים או המקורות השתנו אחרי שהתוצר הופק */
+export const isOutdated = (content: OutputContent, changedAt: string | null): boolean =>
+  changedAt !== null && (!content.generatedAt || Date.parse(content.generatedAt) < Date.parse(changedAt))
+
 export async function loadSaved(client: SupabaseClient, projectId: string): Promise<OutputItem[]> {
   const { data, error } = await client.from('outputs').select('type, content, version').eq('project_id', projectId)
   if (error) throw error

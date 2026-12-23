@@ -73,6 +73,8 @@ export interface Section {
 export interface OutputContent {
   title: string
   sections: Section[]
+  /** מתי הופק. חסר בתוצרים ישנים */
+  generatedAt?: string
 }
 
 export interface GeneratedOutput {

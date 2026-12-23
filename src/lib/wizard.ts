@@ -6,7 +6,9 @@ export const MAX_TEXT_CHARS = 150_000
 
 export interface SourceFile {
   id: string
-  file: File
+  name: string
+  /** חסר במקור שכבר שמור בפרויקט */
+  file?: File
   status: 'reading' | 'ready' | 'failed'
   /** הטקסט שחולץ, אחרי תיקוני המורה */
   text: string

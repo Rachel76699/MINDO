@@ -5,6 +5,7 @@ import approval from '../supabase/migrations/20261224000000_approval.sql?raw'
 import aiOnly from '../supabase/migrations/20261225000000_ai_only.sql?raw'
 import board from '../supabase/migrations/20261226000000_board.sql?raw'
 import limit from '../supabase/migrations/20261227000000_project_limit.sql?raw'
+import flexible from '../supabase/migrations/20261228000000_flexible.sql?raw'
 
 // תחליף מינימלי לסכמות ש-Supabase מספק
 const supabaseStub = `
@@ -46,6 +47,7 @@ beforeAll(async () => {
   await db.exec(aiOnly)
   await db.exec(board)
   await db.exec(limit)
+  await db.exec(flexible)
   await db.exec(`insert into auth.users (id) values ('${C}')`)
   await as(A)
   projectA = (await db.query<{ id: string }>(insertProject)).rows[0].id
@@ -115,6 +117,45 @@ describe('שכפול', () => {
     const file = `('${project}', 'pdf', '${A}/p/f.pdf', 'x')`
     await db.query(`insert into sources (project_id, kind, storage_path, extracted_text) values ${Array(5).fill(file).join()}`)
     expect(await count(`select * from sources where project_id = '${project}'`)).toBe(5)
+  })
+})
+
+describe('עריכת פרויקט', () => {
+  const details = JSON.stringify({ topic: 'חדש', objectives: 'מ', grade: 'כיתה ו׳', duration_minutes: 90, reliance_mode: 'expanded' })
+  const save = (id: string, sources: object[]) => db.query('select update_project($1, $2, $3)', [id, details, JSON.stringify(sources)])
+  const texts = async (id: string) =>
+    (await db.query<{ id: string; extracted_text: string }>(`select id, extracted_text from sources where project_id = '${id}' order by length(extracted_text)`)).rows
+
+  it('מעדכנת, מוסיפה ומוחקת יחד, גם כשהסכום קרוב למגבלה', async () => {
+    await as(A)
+    const id = (await db.query<{ id: string }>(insertProject)).rows[0].id
+    await insertText(id, 'א'.repeat(10))
+    await insertText(id, 'א'.repeat(50_000))
+    await insertText(id, 'א'.repeat(90_000))
+    const [small, middle, large] = await texts(id)
+    await save(id, [
+      { id: middle.id, extracted_text: 'ב'.repeat(100_000) },
+      { id: large.id, extracted_text: 'ב'.repeat(40_000) },
+      { kind: 'text', extracted_text: 'נוסף' },
+    ])
+    const after = await texts(id)
+    expect(after.map((row) => row.extracted_text.length)).toEqual([4, 40_000, 100_000])
+    expect(after.some((row) => row.id === small.id)).toBe(false)
+    expect(await count(`select * from projects where id = '${id}' and topic = 'חדש' and content_changed_at is not null`)).toBe(1)
+  })
+
+  it('כישלון לא משאיר שינוי חלקי', async () => {
+    await as(A)
+    const id = (await db.query<{ id: string }>(insertProject)).rows[0].id
+    await insertText(id, 'מקורי')
+    await expect(save(id, [{ kind: 'text', extracted_text: 'א'.repeat(150_001) }])).rejects.toThrow('sources_text_too_long')
+    expect((await texts(id))[0].extracted_text).toBe('מקורי')
+    expect(await count(`select * from projects where id = '${id}' and content_changed_at is null`)).toBe(1)
+  })
+
+  it('אי אפשר לערוך פרויקט של אחרת', async () => {
+    await as(B)
+    await expect(save(projectA, [])).rejects.toThrow('project_not_found')
   })
 })
 

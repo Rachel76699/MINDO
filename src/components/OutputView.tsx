@@ -16,11 +16,13 @@ interface Props {
   content: OutputContent
   /** כשמועבר, התוצר פתוח לעריכה */
   onChange?: (content: OutputContent) => void
+  /** כשמועבר, מוצג כפתור ליצירה מחדש ליד כל קטע */
+  onRegenerate?: (index: number) => void
   /** האם התשובות למורה נכנסות להדפסה */
   printAnswers: boolean
 }
 
-export function OutputView({ type, content, onChange, printAnswers }: Props) {
+export function OutputView({ type, content, onChange, onRegenerate, printAnswers }: Props) {
   const renderSection = (section: Section, index: number) => {
     const [tagClass, label] = tags[section.origin]
     const kind = section.kind ?? 'question'
@@ -43,6 +45,11 @@ export function OutputView({ type, content, onChange, printAnswers }: Props) {
           <div className="flex shrink-0 gap-1.5">
             <span className={tagClass}>{label}</span>
             {section.edited && <span className="rounded-full bg-accent-container px-2.5 py-0.5 text-xs font-medium text-on-accent-container">נערך</span>}
+            {onRegenerate && (
+              <button type="button" title="יצירה מחדש של הקטע" aria-label={`יצירה מחדש של הקטע ${section.heading}`} className="cursor-pointer text-muted hover:text-primary print:hidden" onClick={() => onRegenerate(index)}>
+                <Icon name="refresh" />
+              </button>
+            )}
           </div>
         </div>
 

@@ -1,19 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useOutletContext, useParams } from 'react-router'
+import type { Access } from '../../shared/access'
+import { weeklyLimits } from '../../shared/week'
 import { defaultOutputs, outputNames, outputTypes, relianceNames, type Reliance, type GeneratedOutput, type OutputContent, type OutputType } from '../../shared/schema'
 import { useAuth } from '../components/AuthProvider'
 import { DuplicateButton } from '../components/DuplicateButton'
 import { OutputView } from '../components/OutputView'
 import { Icon } from '../components/ui'
 import { toggleType } from '../lib/wizard'
-import { loadDraft, requestOutputs, storeDraft } from '../lib/generate'
-import { approveOutput, loadSaved, mergeOutputs, type OutputItem } from '../lib/outputs'
+import { loadDraft, loadFixesLeft, requestOutput, requestOutputs, requestSection, storeDraft } from '../lib/generate'
+import { approveOutput, isOutdated, loadSaved, mergeOutputs, type OutputItem } from '../lib/outputs'
 
 interface ProjectInfo {
   topic: string
   grade: string
   duration_minutes: number
   reliance_mode: Reliance
+  content_changed_at: string | null
 }
 
 // מפתח לפי פרויקט: מעבר לעותק מתחיל ממצב נקי
@@ -37,11 +40,19 @@ function ProjectPage({ id }: { id: string }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const started = useRef(false)
+  const { admin } = useOutletContext<Access>()
+  const [fixesLeft, setFixesLeft] = useState<number | null>(null)
+  /** סוגים שיש להם גרסה מאושרת, שאפשר לחזור אליה */
+  const [approved, setApproved] = useState<OutputType[]>([])
+  const refreshFixes = useCallback(() => {
+    if (!admin) loadFixesLeft(client).then(setFixesLeft)
+  }, [client, admin])
+  useEffect(refreshFixes, [refreshFixes])
 
   useEffect(() => {
     client
       .from('projects')
-      .select('topic, grade, duration_minutes, reliance_mode')
+      .select('topic, grade, duration_minutes, reliance_mode, content_changed_at')
       .eq('id', id)
       .maybeSingle()
       .then(({ data }) => setProject(data))
@@ -49,7 +60,10 @@ function ProjectPage({ id }: { id: string }) {
 
   useEffect(() => {
     loadSaved(client, id)
-      .then((saved) => setOutputs((current) => current ?? mergeOutputs(saved, loadDraft(userId, id) ?? [])))
+      .then((saved) => {
+        setApproved(saved.map((output) => output.type))
+        setOutputs((current) => current ?? mergeOutputs(saved, loadDraft(userId, id) ?? []))
+      })
       .catch(() => setError('טעינת התוצרים נכשלה. נא לרענן את הדף.'))
   }, [client, id, userId])
 
@@ -101,11 +115,64 @@ function ProjectPage({ id }: { id: string }) {
     try {
       const version = await approveOutput(client, id, current!.type, current!.content)
       setEditing(false)
+      setApproved([...approved, current!.type])
       update(outputs!.map((item, index) => (index === active ? { ...item, version } : item)))
     } catch {
       setError('השמירה נכשלה. נא לנסות שוב. השינויים נשארו בדפדפן.')
     }
     setSaving(false)
+  }
+
+  const canFix = admin || fixesLeft !== 0
+  const cost = admin ? '' : `\nהפעולה תנצל תיקון אחד מתוך ${weeklyLimits.fix} בשבוע.`
+
+  async function fix(work: () => Promise<OutputItem[]>, show?: OutputType) {
+    setBusy(true)
+    setError(null)
+    try {
+      const items = await work()
+      update(items)
+      if (show) setActive(items.findIndex((item) => item.type === show))
+    } catch (failure) {
+      setError((failure as Error).message)
+    }
+    refreshFixes()
+    setBusy(false)
+  }
+
+  /** יוצר תוצר חדש, או מחליף את הקיים מאותו סוג */
+  const regenerate = (type: OutputType) => {
+    const existing = outputs!.find((item) => item.type === type)
+    const lost = existing && (existing.version === null || existing.content.sections.some((section) => section.edited))
+    const question = existing ? `ליצור מחדש את ${outputNames[type]}?${lost ? '\nהתוצר הנוכחי, כולל עריכות ידניות, יוחלף.' : ''}` : `להוסיף ${outputNames[type]}?`
+    if (!confirm(question + cost)) return
+    fix(async () => {
+      const fresh: OutputItem = { ...(await requestOutput(client, id, type)), version: null }
+      return outputTypes.flatMap((other) => (other === type ? [fresh] : outputs!.filter((item) => item.type === other)))
+    }, type)
+  }
+
+  const regenerateSection = (index: number) => {
+    const { type, content } = current!
+    const section = content.sections[index]
+    if (!confirm(`ליצור מחדש את הקטע "${section.heading}"?${section.edited ? '\nהעריכות הידניות בקטע יוחלפו.' : ''}${cost}`)) return
+    fix(async () => {
+      const fresh = await requestSection(client, id, type, content, index)
+      const next = { ...content, sections: content.sections.map((other, i) => (i === index ? fresh : other)) }
+      return outputs!.map((item) => (item.type === type ? { ...item, content: next, version: null } : item))
+    })
+  }
+
+  const restoreApproved = async () => {
+    if (!confirm('לחזור לגרסה האחרונה שאושרה? הטיוטה הנוכחית תימחק.')) return
+    setError(null)
+    try {
+      const saved = mergeOutputs(await loadSaved(client, id), [])
+      setEditing(false)
+      update(outputs!.map((item, index) => (index === active ? (saved.find((other) => other.type === item.type) ?? item) : item)))
+    } catch {
+      setError('טעינת הגרסה המאושרת נכשלה. נא לנסות שוב.')
+    }
   }
 
   // הדפדפן מציע את כותרת הדף כשם הקובץ
@@ -125,7 +192,12 @@ function ProjectPage({ id }: { id: string }) {
           {project.grade} • {project.duration_minutes} דקות • {relianceNames[project.reliance_mode]}
         </p>
         </div>
-        {!busy && <DuplicateButton projectId={id} />}
+        {!busy && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to={`/projects/${id}/edit`} className="btn-secondary"><Icon name="tune" /> עריכת פרטים ומקורות</Link>
+            <DuplicateButton projectId={id} />
+          </div>
+        )}
       </header>
 
       {error && <p role="alert" className="print:hidden rounded-md bg-missing-container p-3 text-on-missing-container">{error}</p>}
@@ -159,7 +231,7 @@ function ProjectPage({ id }: { id: string }) {
 
       {!busy && current && (
         <>
-          <div className="flex gap-2 print:hidden">
+          <div className="flex flex-wrap gap-2 print:hidden">
             {outputs!.map((output, index) => (
               <button
                 key={output.type}
@@ -171,7 +243,17 @@ function ProjectPage({ id }: { id: string }) {
                 {outputNames[output.type]}
               </button>
             ))}
+            {outputTypes.filter((type) => !outputs!.some((output) => output.type === type)).map((type) => (
+              <button key={type} type="button" disabled={!canFix} className="flex cursor-pointer items-center gap-1 rounded-md border border-dashed border-outline-strong px-4 py-2 text-sm text-muted hover:text-primary disabled:cursor-not-allowed disabled:opacity-50" onClick={() => regenerate(type)}>
+                <Icon name="add" /> {outputNames[type]}
+              </button>
+            ))}
           </div>
+          {isOutdated(current.content, project.content_changed_at) && (
+            <p role="status" className="rounded-md bg-accent-container p-3 text-sm text-on-accent-container print:hidden">
+              הפרטים או המקורות השתנו אחרי ההפקה, וייתכן שהתוצר אינו מעודכן. אפשר ליצור אותו מחדש.
+            </p>
+          )}
           <div className="flex flex-wrap items-center gap-3 print:hidden">
             <button type="button" className="btn-secondary" onClick={() => setEditing(!editing)}>
               <Icon name={editing ? 'visibility' : 'edit'} /> {editing ? 'תצוגה' : 'עריכה'}
@@ -182,6 +264,14 @@ function ProjectPage({ id }: { id: string }) {
             <button type="button" className="btn-secondary" disabled={editing} onClick={print}>
               <Icon name="picture_as_pdf" /> ייצוא ל-PDF
             </button>
+            <button type="button" className="btn-secondary" disabled={!canFix} onClick={() => regenerate(current.type)}>
+              <Icon name="refresh" /> יצירה מחדש
+            </button>
+            {current.version === null && approved.includes(current.type) && (
+              <button type="button" className="btn-secondary" onClick={restoreApproved}>
+                <Icon name="undo" /> חזרה לגרסה שאושרה
+              </button>
+            )}
             {current.type === 'worksheet' && (
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={printAnswers} onChange={(e) => setPrintAnswers(e.target.checked)} />
@@ -192,8 +282,11 @@ function ProjectPage({ id }: { id: string }) {
               {current.version === null ? 'טיוטה: טרם אושרה' : `אושר ונשמר (גרסה ${current.version})`}
             </span>
           </div>
-          <p className="text-sm text-muted print:hidden">בחלון ההדפסה יש לבחור "שמירה כ-PDF".</p>
-          <OutputView key={current.type} type={current.type} content={current.content} onChange={editing ? change : undefined} printAnswers={printAnswers} />
+          <p className="text-sm text-muted print:hidden">
+            {!admin && fixesLeft !== null && `נותרו ${fixesLeft} מתוך ${weeklyLimits.fix} תיקונים השבוע (יצירה מחדש או הוספת תוצר). `}
+            בחלון ההדפסה יש לבחור "שמירה כ-PDF".
+          </p>
+          <OutputView key={current.type} type={current.type} content={current.content} onChange={editing ? change : undefined} onRegenerate={canFix ? regenerateSection : undefined} printAnswers={printAnswers} />
         </>
       )}
     </div>

@@ -3,6 +3,7 @@ import { AuthProvider } from './components/AuthProvider'
 import { Layout } from './components/Layout'
 import { supabase } from './lib/supabase'
 import { Admin } from './pages/Admin'
+import { EditProject } from './pages/EditProject'
 import { Home } from './pages/Home'
 import { Landing } from './pages/Landing'
 import { Login } from './pages/Login'
@@ -32,6 +33,7 @@ export function App() {
             <Route index element={<Home />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:id" element={<Project />} />
+            <Route path="projects/:id/edit" element={<EditProject />} />
             <Route path="new" element={<NewProject />} />
             <Route path="admin" element={<Admin />} />
             <Route path="settings" element={<Settings />} />

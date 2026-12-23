@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { OutputContent } from '../shared/schema'
-import { editSection, mergeOutputs } from '../src/lib/outputs'
+import { editSection, isOutdated, mergeOutputs } from '../src/lib/outputs'
 
 const content = (title: string): OutputContent => ({
   title,
@@ -15,6 +15,17 @@ describe('עריכה', () => {
     const [first, second] = editSection(content('x'), 1, { body: 'חדש' }).sections
     expect(second).toMatchObject({ body: 'חדש', origin: 'expansion', edited: true })
     expect(first.edited).toBeUndefined()
+  })
+})
+
+describe('תוצר לא מעודכן', () => {
+  it('רק כשהפרטים השתנו אחרי ההפקה', () => {
+    const made = { ...content('x'), generatedAt: '2026-12-23T10:00:00.000Z' }
+    expect(isOutdated(made, null)).toBe(false)
+    expect(isOutdated(made, '2026-12-23T09:00:00+00:00')).toBe(false)
+    expect(isOutdated(made, '2026-12-23T11:00:00+00:00')).toBe(true)
+    expect(isOutdated(content('ישן'), '2026-12-23T11:00:00+00:00')).toBe(true)
+    expect(isOutdated(editSection(made, 0, { body: 'ערוך' }), '2026-12-23T11:00:00+00:00')).toBe(true)
   })
 })
 

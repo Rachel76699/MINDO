@@ -4,7 +4,7 @@ import { findBlocked } from '../worker/blocklist'
 import { generate } from '../worker/gemini'
 import { systemPrompt, userPrompt } from '../worker/prompts'
 import { verifyContent } from '../worker/verify'
-import { weekStart } from '../worker/week'
+import { weekStart } from '../shared/week'
 
 const source = 'הַשֶּׁמֶשׁ מחממת את המים בים, והם מתאדים. האדים עולים ומתקררים.'
 const section = (change: Partial<Section>): Section => ({ heading: 'א', origin: 'source', body: 'תוכן', quotes: [], ...change })

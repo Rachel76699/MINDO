@@ -1,16 +1,27 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { GeneratedOutput, OutputType } from '../../shared/schema'
+import type { GeneratedOutput, OutputContent, OutputType, Section } from '../../shared/schema'
+import { weeklyLimits, weekStart } from '../../shared/week'
+import { callApi } from './api'
 
 export async function requestOutputs(client: SupabaseClient, projectId: string, types: OutputType[]): Promise<GeneratedOutput[]> {
-  const { data } = await client.auth.getSession()
-  const response = await fetch('/api/generate', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session?.access_token}` },
-    body: JSON.stringify({ projectId, types }),
-  })
-  const body = (await response.json().catch(() => ({}))) as { outputs?: GeneratedOutput[]; error?: string }
-  if (!response.ok || !body.outputs) throw new Error(body.error ?? 'ההפקה נכשלה. נא לנסות שוב.')
-  return body.outputs
+  return (await callApi<{ outputs: GeneratedOutput[] }>(client, '/api/generate', { projectId, types })).outputs
+}
+
+/** יצירה מחדש של תוצר שלם, או הוספת תוצר לפרויקט קיים */
+export const requestOutput = (client: SupabaseClient, projectId: string, type: OutputType) =>
+  callApi<{ output: GeneratedOutput }>(client, '/api/fix', { projectId, type }).then((result) => result.output)
+
+export const requestSection = (client: SupabaseClient, projectId: string, type: OutputType, content: OutputContent, index: number) =>
+  callApi<{ section: Section }>(client, '/api/fix', { projectId, type, section: { index, content } }).then((result) => result.section)
+
+/** כמה תיקונים נותרו השבוע. לתצוגה בלבד; ההגבלה נאכפת בשרת */
+export async function loadFixesLeft(client: SupabaseClient): Promise<number | null> {
+  const { count, error } = await client
+    .from('generation_log')
+    .select('id', { count: 'exact', head: true })
+    .eq('kind', 'fix')
+    .gte('created_at', weekStart(new Date()).toISOString())
+  return error ? null : Math.max(0, weeklyLimits.fix - (count ?? 0))
 }
 
 // ההפקה מוגבלת לפעם בשבוע, לכן טיוטה שטרם אושרה נשמרת בדפדפן

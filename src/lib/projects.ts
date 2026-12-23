@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { clearDraft, loadDraft, storeDraft } from './generate'
 import { loadSaved, mergeOutputs } from './outputs'
-import { draftReliance, type Draft } from './wizard'
+import { draftReliance, type Draft, type SourceFile } from './wizard'
 
 /** נאכף במסד (project_limit.sql). יש לשנות בשני המקומות */
 export const MAX_PROJECTS = 20
@@ -16,17 +16,32 @@ const mimeTypes = {
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 }
 
+const details = (draft: Draft) => ({
+  topic: draft.topic.trim(),
+  objectives: draft.objectives.trim(),
+  grade: draft.grade,
+  duration_minutes: draft.duration,
+  reliance_mode: draftReliance(draft),
+})
+
+/** מעלה קובץ ומחזיר את השורה שלו לטבלת המקורות. הנתיב נרשם ב-uploaded, לניקוי במקרה של כישלון */
+async function uploadSource(client: SupabaseClient, folder: string, source: SourceFile, uploaded: string[]) {
+  const kind = source.name.toLowerCase().endsWith('.pdf') ? 'pdf' : 'docx'
+  // שם באנגלית בלבד באחסון; השם המקורי נשמר בטבלה
+  const path = `${folder}/${crypto.randomUUID()}.${kind}`
+  const { error } = await client.storage.from('sources').upload(path, source.file!, { contentType: mimeTypes[kind] })
+  if (error) throw error
+  uploaded.push(path)
+  return { kind, file_name: source.name, storage_path: path, extracted_text: source.text.trim() }
+}
+
+const textSource = (text: string) => ({ kind: 'text', file_name: null, storage_path: null, extracted_text: text.trim() })
+
 /** שומר פרויקט עם המקורות שלו. אם משהו נכשל, לא נשאר פרויקט חלקי. */
 export async function saveProject(client: SupabaseClient, userId: string, draft: Draft): Promise<string> {
   const { data, error } = await client
     .from('projects')
-    .insert({
-      topic: draft.topic.trim(),
-      objectives: draft.objectives.trim(),
-      grade: draft.grade,
-      duration_minutes: draft.duration,
-      reliance_mode: draftReliance(draft),
-    })
+    .insert(details(draft))
     .select('id')
     .single()
   if (error) throw error
@@ -34,18 +49,10 @@ export async function saveProject(client: SupabaseClient, userId: string, draft:
   const uploaded: string[] = []
   try {
     const rows = []
-    for (const { file, text } of draft.files) {
-      const kind = file.name.toLowerCase().endsWith('.pdf') ? 'pdf' : 'docx'
-      // שם באנגלית בלבד באחסון; השם המקורי נשמר בטבלה
-      const path = `${userId}/${data.id}/${crypto.randomUUID()}.${kind}`
-      const upload = await client.storage.from('sources').upload(path, file, { contentType: mimeTypes[kind] })
-      if (upload.error) throw upload.error
-      uploaded.push(path)
-      rows.push({ project_id: data.id, kind, file_name: file.name, storage_path: path, extracted_text: text.trim() })
+    for (const source of draft.files) {
+      rows.push({ project_id: data.id, ...(await uploadSource(client, `${userId}/${data.id}`, source, uploaded)) })
     }
-    if (draft.text.trim()) {
-      rows.push({ project_id: data.id, kind: 'text', file_name: null, storage_path: null, extracted_text: draft.text.trim() })
-    }
+    if (draft.text.trim()) rows.push({ project_id: data.id, ...textSource(draft.text) })
     if (rows.length) {
       const { error } = await client.from('sources').insert(rows)
       if (error) throw error
@@ -65,7 +72,7 @@ export async function saveProject(client: SupabaseClient, userId: string, draft:
 export async function duplicateProject(client: SupabaseClient, userId: string, projectId: string): Promise<string> {
   const original = await client
     .from('projects')
-    .select('topic, objectives, grade, duration_minutes, reliance_mode')
+    .select('topic, objectives, grade, duration_minutes, reliance_mode, content_changed_at')
     .eq('id', projectId)
     .single()
   if (original.error) throw original.error
@@ -99,6 +106,71 @@ export async function duplicateProject(client: SupabaseClient, userId: string, p
   }
 }
 
+export interface SavedSource {
+  id: string
+  kind: string
+  file_name: string | null
+  storage_path: string | null
+  extracted_text: string | null
+}
+
+export async function loadProjectDraft(client: SupabaseClient, projectId: string): Promise<{ draft: Draft; sources: SavedSource[] }> {
+  const { data, error } = await client
+    .from('projects')
+    .select('topic, objectives, grade, duration_minutes, reliance_mode, sources (id, kind, file_name, storage_path, extracted_text)')
+    .eq('id', projectId)
+    .single()
+  if (error) throw error
+  const sources = data.sources as SavedSource[]
+  return {
+    sources,
+    draft: {
+      topic: data.topic,
+      objectives: data.objectives,
+      grade: data.grade,
+      duration: data.duration_minutes,
+      reliance: data.reliance_mode,
+      types: [],
+      files: sources
+        .filter((source) => source.kind !== 'text')
+        .map((source) => ({ id: source.id, name: source.file_name ?? 'קובץ', status: 'ready', text: source.extracted_text ?? '' })),
+      text: sources.find((source) => source.kind === 'text')?.extracted_text ?? '',
+    },
+  }
+}
+
+/** שומר שינויים בפרויקט קיים. הפרטים והמקורות נשמרים יחד במסד (update_project). */
+export async function updateProject(client: SupabaseClient, userId: string, projectId: string, saved: SavedSource[], draft: Draft): Promise<void> {
+  const uploaded: string[] = []
+  try {
+    const sources: object[] = []
+    for (const source of draft.files) {
+      sources.push(source.file ? await uploadSource(client, `${userId}/${projectId}`, source, uploaded) : { id: source.id, extracted_text: source.text.trim() })
+    }
+    const savedText = saved.find((source) => source.kind === 'text')
+    if (draft.text.trim()) sources.push(savedText ? { id: savedText.id, extracted_text: draft.text.trim() } : textSource(draft.text))
+    const { error } = await client.rpc('update_project', { p_id: projectId, p_details: details(draft), p_sources: sources })
+    if (error) throw error
+  } catch (failure) {
+    if (uploaded.length) await client.storage.from('sources').remove(uploaded)
+    throw failure
+  }
+  const kept = new Set(draft.files.map((source) => source.id))
+  // השינויים כבר נשמרו. קובץ שנשאר באחסון אינו מוצג ואינו נשלח ל-AI
+  await removeUnusedFiles(client, saved.filter((source) => !kept.has(source.id)).map((source) => source.storage_path))
+}
+
+/** מוחק מהאחסון קבצים שאין להם עוד שימוש. פרויקט משוכפל משתמש באותם קבצים. */
+async function removeUnusedFiles(client: SupabaseClient, candidates: (string | null)[]): Promise<boolean> {
+  const paths = [...new Set(candidates.filter((path) => path !== null))]
+  if (!paths.length) return true
+  const used = await client.from('sources').select('storage_path').in('storage_path', paths)
+  if (used.error) return false
+  const unused = paths.filter((path) => !used.data.some((source) => source.storage_path === path))
+  if (!unused.length) return true
+  return !(await client.storage.from('sources').remove(unused)).error
+}
+
 /** מוחק פרויקט לצמיתות. מחזיר false אם הפרויקט נמחק אך הקבצים שלו נשארו באחסון. */
 export async function deleteProject(client: SupabaseClient, userId: string, projectId: string): Promise<boolean> {
   const sources = await client.from('sources').select('storage_path').eq('project_id', projectId).not('storage_path', 'is', null)
@@ -108,14 +180,7 @@ export async function deleteProject(client: SupabaseClient, userId: string, proj
   if (!deleted.data.length) throw new Error('הפרויקט לא נמחק')
   clearDraft(userId, projectId)
 
-  const paths = [...new Set(sources.data.map((source) => source.storage_path as string))]
-  if (!paths.length) return true
-  // פרויקט משוכפל משתמש באותם קבצים, לכן מוחקים רק קובץ שאין לו עוד שימוש
-  const used = await client.from('sources').select('storage_path').in('storage_path', paths)
-  if (used.error) return false
-  const unused = paths.filter((path) => !used.data.some((source) => source.storage_path === path))
-  if (!unused.length) return true
-  return !(await client.storage.from('sources').remove(unused)).error
+  return removeUnusedFiles(client, sources.data.map((source) => source.storage_path))
 }
 
 export const copyTopic = (topic: string) => `${topic.slice(0, 292)} (עותק)`

@@ -20,3 +20,7 @@ export function weekStart(now: Date): Date {
   const sunday = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() - local.getUTCDay())
   return new Date(sunday - offset(new Date(sunday - offset(now))))
 }
+
+/** כמה פעמים בשבוע. full: הפקה מלאה. fix: יצירה מחדש של תוצר או קטע, או הוספת תוצר */
+export const weeklyLimits = { full: 1, fix: 5 }
+export type GenerationKind = keyof typeof weeklyLimits
