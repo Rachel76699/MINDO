@@ -19,6 +19,7 @@ const mimeTypes = {
 const details = (draft: Draft) => ({
   topic: draft.topic.trim(),
   objectives: draft.objectives.trim(),
+  notes: draft.notes.trim(),
   grade: draft.grade,
   duration_minutes: draft.duration,
   reliance_mode: draftReliance(draft),
@@ -72,7 +73,7 @@ export async function saveProject(client: SupabaseClient, userId: string, draft:
 export async function duplicateProject(client: SupabaseClient, userId: string, projectId: string): Promise<string> {
   const original = await client
     .from('projects')
-    .select('topic, objectives, grade, duration_minutes, reliance_mode, content_changed_at')
+    .select('topic, objectives, notes, grade, duration_minutes, reliance_mode, content_changed_at')
     .eq('id', projectId)
     .single()
   if (original.error) throw original.error
@@ -117,7 +118,7 @@ export interface SavedSource {
 export async function loadProjectDraft(client: SupabaseClient, projectId: string): Promise<{ draft: Draft; sources: SavedSource[] }> {
   const { data, error } = await client
     .from('projects')
-    .select('topic, objectives, grade, duration_minutes, reliance_mode, sources (id, kind, file_name, storage_path, extracted_text)')
+    .select('topic, objectives, notes, grade, duration_minutes, reliance_mode, sources (id, kind, file_name, storage_path, extracted_text)')
     .eq('id', projectId)
     .single()
   if (error) throw error
@@ -127,6 +128,7 @@ export async function loadProjectDraft(client: SupabaseClient, projectId: string
     draft: {
       topic: data.topic,
       objectives: data.objectives,
+      notes: data.notes,
       grade: data.grade,
       duration: data.duration_minutes,
       reliance: data.reliance_mode,

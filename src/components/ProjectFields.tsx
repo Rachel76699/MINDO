@@ -1,6 +1,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { extractFile, ExtractError } from '../lib/extract'
-import { draftReliance, fileError, MAX_SOURCES, MAX_TEXT_CHARS, sourceCount, totalChars, type Draft, type SourceFile } from '../lib/wizard'
+import { draftReliance, fileError, matchDetached, MAX_SOURCES, MAX_TEXT_CHARS, sourceCount, totalChars, type Draft, type SourceFile } from '../lib/wizard'
 import { Icon } from './ui'
 
 const grades = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'י״א', 'י״ב'].map((g) => `כיתה ${g}`)
@@ -28,6 +28,11 @@ export function DetailsFields(props: Props) {
       <label className="text-sm font-medium">
         מטרות למידה
         <textarea rows={3} maxLength={3000} value={draft.objectives} onChange={(e) => update({ objectives: e.target.value })} className="field" />
+      </label>
+      <label className="text-sm font-medium">
+        הערות נוספות (לא חובה)
+        <textarea rows={2} maxLength={2000} placeholder="למשל: כיתה הטרוגנית, בלי עבודה בקבוצות" value={draft.notes} onChange={(e) => update({ notes: e.target.value })} className="field" />
+        <span className="text-xs font-normal text-muted">ההערות נשלחות ל-AI. אין לכתוב בהן פרטים של תלמידים.</span>
       </label>
       <div className="grid gap-6 md:grid-cols-2">
         <label className="text-sm font-medium">
@@ -73,13 +78,22 @@ export function SourcesFields(props: Props) {
   function addFiles(list: FileList) {
     const added: (SourceFile & { file: File })[] = []
     let problem: string | null = null
+    let files = draft.files
     for (const file of list) {
-      const count = sourceCount({ files: [...draft.files, ...added], text: draft.text })
+      const match = matchDetached(files, file)
+      if (match) {
+        // הטקסט והתיקונים כבר קיימים, אלא אם היציאה הייתה באמצע הקריאה
+        const status = match.text.trim() ? 'ready' : 'reading'
+        files = files.map((source) => (source === match ? { ...match, file, status } : source))
+        if (status === 'reading') read(match.id, file)
+        continue
+      }
+      const count = sourceCount({ files: [...files, ...added], text: draft.text })
       const reason = fileError(file) ?? (count >= MAX_SOURCES ? `אפשר לצרף עד ${MAX_SOURCES} מקורות.` : null)
       if (reason) problem = reason
-      else added.push({ id: crypto.randomUUID(), name: file.name, file, status: 'reading', text: '' })
+      else added.push({ id: crypto.randomUUID(), name: file.name, size: file.size, file, status: 'reading', text: '' })
     }
-    update({ files: [...draft.files, ...added] })
+    update({ files: [...files, ...added] })
     setError(problem)
     added.forEach(({ id, file }) => read(id, file))
   }
@@ -115,6 +129,7 @@ export function SourcesFields(props: Props) {
             <span className="flex shrink-0 items-center gap-3">
               {source.status === 'reading' && <span role="status" className="text-sm text-muted">קוראים...</span>}
               {source.status === 'ready' && <span className="tag-source">נקרא</span>}
+              {source.status === 'detached' && <span className="tag-missing">יש לבחור שוב</span>}
               <button type="button" aria-label={`הסרת ${source.name}`} className="cursor-pointer text-muted hover:text-missing" onClick={() => update({ files: draft.files.filter((other) => other.id !== source.id) })}>
                 <Icon name="delete" />
               </button>

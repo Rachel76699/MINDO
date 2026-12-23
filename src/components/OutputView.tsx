@@ -1,6 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { outputNames, taskNames, type BoardArea, type OutputContent, type OutputType, type Section } from '../../shared/schema'
 import { editSection } from '../lib/outputs'
+import { RichText } from './RichText'
 import { Icon } from './ui'
+
+// העורך נטען רק כשנכנסים לעריכה
+const RichEditor = lazy(() => import('./RichEditor'))
 
 const tags: Record<Section['origin'], [string, string]> = {
   source: ['tag-source', 'מהמקור'],
@@ -55,7 +60,9 @@ export function OutputView({ type, content, onChange, onRegenerate, printAnswers
 
         {onChange ? (
           <div className="mt-2 flex flex-col gap-2">
-            <textarea className="field field-sizing-content min-h-24" aria-label="תוכן הקטע" value={section.body} onChange={(e) => edit({ body: e.target.value })} />
+            <Suspense fallback={<p className="text-muted">טוען...</p>}>
+              <RichEditor label={`תוכן הקטע ${section.heading}`} value={section.body} onChange={(body) => edit({ body })} />
+            </Suspense>
             {section.minutes !== undefined && (
               <label className="text-sm">
                 משך בדקות
@@ -93,7 +100,7 @@ export function OutputView({ type, content, onChange, onRegenerate, printAnswers
                 </ul>
               </div>
             )}
-            <p className={`mt-2 whitespace-pre-wrap ${kind === 'completion' ? 'leading-loose' : 'leading-relaxed'}`}>{section.body}</p>
+            <RichText className={`mt-2 ${kind === 'completion' ? 'leading-loose' : 'leading-relaxed'}`} value={section.body} />
             {section.answer && (
               <p className={`mt-3 rounded-md bg-surface-low p-3 text-sm whitespace-pre-wrap ${printAnswers ? '' : 'print:hidden'}`}>
                 <strong>תשובה למורה:</strong> {section.answer}

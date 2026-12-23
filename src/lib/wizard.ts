@@ -9,7 +9,9 @@ export interface SourceFile {
   name: string
   /** חסר במקור שכבר שמור בפרויקט */
   file?: File
-  status: 'reading' | 'ready' | 'failed'
+  size?: number
+  /** detached: שוחזר מטיוטה, ויש לבחור את הקובץ שוב */
+  status: 'reading' | 'ready' | 'failed' | 'detached'
   /** הטקסט שחולץ, אחרי תיקוני המורה */
   text: string
   message?: string
@@ -18,6 +20,7 @@ export interface SourceFile {
 export interface Draft {
   topic: string
   objectives: string
+  notes: string
   grade: string
   duration: number
   files: SourceFile[]
@@ -30,6 +33,7 @@ export interface Draft {
 export const emptyDraft: Draft = {
   topic: '',
   objectives: '',
+  notes: '',
   grade: '',
   duration: 45,
   files: [],
@@ -50,6 +54,10 @@ export function draftReliance(draft: Pick<Draft, 'files' | 'text' | 'reliance'>)
 
 export const toggleType = (types: OutputType[], type: OutputType): OutputType[] =>
   types.includes(type) ? types.filter((other) => other !== type) : [...types, type]
+
+/** הקובץ ששוחזר מטיוטה ונבחר עכשיו שוב */
+export const matchDetached = (files: SourceFile[], file: { name: string; size: number }) =>
+  files.find((source) => source.status === 'detached' && source.name === file.name && source.size === file.size)
 
 export function fileError(file: { name: string; size: number }): string | null {
   if (!/\.(pdf|docx)$/i.test(file.name)) return `${file.name}: אפשר להעלות רק קובצי PDF או Word (docx).`
@@ -72,6 +80,8 @@ export function stepError(step: number, draft: Draft): string | null {
   if (step === 3) {
     if (draft.files.some((source) => source.status === 'reading')) return 'נא להמתין לסיום קריאת הקבצים.'
     if (draft.files.some((source) => source.status === 'failed')) return 'נא להסיר את הקבצים שלא נקראו.'
+    const detached = draft.files.find((source) => source.status === 'detached')
+    if (detached) return `נא לבחור שוב את הקובץ ${detached.name}, או להסיר אותו.`
     if (draft.files.some((source) => !source.text.trim())) return 'יש קובץ בלי טקסט. נא להשלים או להסיר אותו.'
     if (sourceCount(draft) > MAX_SOURCES) return `אפשר לצרף עד ${MAX_SOURCES} מקורות.`
     if (totalChars(draft) > MAX_TEXT_CHARS) return 'הטקסט בכל המקורות יחד ארוך מ-150,000 תווים. נא לקצר.'

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { outputNames, relianceNames, type OutputType } from '../../shared/schema'
 import { useAuth } from '../components/AuthProvider'
@@ -6,6 +6,7 @@ import { Choice, DetailsFields, RelianceFields, SourcesFields } from '../compone
 import { Icon } from '../components/ui'
 import { MAX_PROJECTS, projectError, saveProject } from '../lib/projects'
 import { draftReliance, emptyDraft, sourceCount, stepError, toggleType, type Draft } from '../lib/wizard'
+import { clearWizard, loadWizard, storeWizard } from '../lib/wizardStore'
 
 const stepNames = ['סוג פעילות', 'פרטי השיעור', 'חומרי מקור', 'מידת הסתמכות', 'בחירת תוצרים']
 const outputChoices: [OutputType, string, string][] = [
@@ -18,8 +19,13 @@ export function NewProject() {
   const { client, session } = useAuth()
   const navigate = useNavigate()
   const [saving, setSaving] = useState(false)
-  const [step, setStep] = useState(1)
-  const [draft, setDraft] = useState(emptyDraft)
+  const userId = session!.user.id
+  const [stored] = useState(() => loadWizard(userId))
+  const [restored, setRestored] = useState(stored !== null)
+  const [step, setStep] = useState(stored?.step ?? 1)
+  const [draft, setDraft] = useState(stored?.draft ?? emptyDraft)
+  const [storeFailed, setStoreFailed] = useState(false)
+  const finished = useRef(false)
   const [error, setError] = useState<string | null>(null)
 
   const [full, setFull] = useState(false)
@@ -31,6 +37,23 @@ export function NewProject() {
       .select('id', { count: 'exact', head: true })
       .then(({ count }) => setFull((count ?? 0) >= MAX_PROJECTS))
   }, [client])
+
+  // שמירה אוטומטית בדפדפן, חצי שנייה אחרי השינוי האחרון
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!finished.current) setStoreFailed(!storeWizard(userId, { step, draft }))
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [userId, step, draft])
+
+  function restart() {
+    if (!confirm('להתחיל מחדש? כל מה שמילאת באשף יימחק.')) return
+    clearWizard(userId)
+    setDraft(emptyDraft)
+    setStep(1)
+    setRestored(false)
+    setError(null)
+  }
 
   const reliance = draftReliance(draft)
 
@@ -47,12 +70,15 @@ export function NewProject() {
   }
 
   async function save(generate: boolean) {
+    // אחרי שחזור טיוטה הבעיה עשויה להיות בשלב קודם
     const problem = stepError(2, draft) ?? stepError(3, draft) ?? stepError(5, draft)
     if (problem) return setError(problem)
     setSaving(true)
     setError(null)
     try {
-      const id = await saveProject(client, session!.user.id, draft)
+      const id = await saveProject(client, userId, draft)
+      finished.current = true
+      clearWizard(userId)
       navigate(`/projects/${id}`, generate ? { state: { types: draft.types } } : undefined)
     } catch (failure) {
       setError(projectError(failure, 'השמירה נכשלה. נא לנסות שוב.'))
@@ -72,6 +98,14 @@ export function NewProject() {
           ))}
         </div>
       </header>
+
+      {restored && (
+        <p role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-accent-container p-3 text-sm text-on-accent-container">
+          המשכנו מהמקום שבו עצרת.{draft.files.some((source) => source.status === 'detached') && ' את הקבצים שצירפת יש לבחור שוב בשלב 3.'}
+          <button type="button" className="cursor-pointer underline" onClick={restart}>התחלה מחדש</button>
+        </p>
+      )}
+      {storeFailed && <p role="status" className="text-sm text-missing">הטיוטה לא נשמרת בדפדפן. אין לסגור את הדף לפני השמירה.</p>}
 
       {full && (
         <p role="alert" className="rounded-md bg-missing-container p-3 text-on-missing-container">

@@ -6,6 +6,7 @@ import aiOnly from '../supabase/migrations/20261225000000_ai_only.sql?raw'
 import board from '../supabase/migrations/20261226000000_board.sql?raw'
 import limit from '../supabase/migrations/20261227000000_project_limit.sql?raw'
 import flexible from '../supabase/migrations/20261228000000_flexible.sql?raw'
+import notes from '../supabase/migrations/20261229000000_notes.sql?raw'
 
 // תחליף מינימלי לסכמות ש-Supabase מספק
 const supabaseStub = `
@@ -48,6 +49,7 @@ beforeAll(async () => {
   await db.exec(board)
   await db.exec(limit)
   await db.exec(flexible)
+  await db.exec(notes)
   await db.exec(`insert into auth.users (id) values ('${C}')`)
   await as(A)
   projectA = (await db.query<{ id: string }>(insertProject)).rows[0].id
@@ -142,6 +144,17 @@ describe('עריכת פרויקט', () => {
     expect(after.map((row) => row.extracted_text.length)).toEqual([4, 40_000, 100_000])
     expect(after.some((row) => row.id === small.id)).toBe(false)
     expect(await count(`select * from projects where id = '${id}' and topic = 'חדש' and content_changed_at is not null`)).toBe(1)
+  })
+
+  it('הערות נשמרות, ונשארות כשלא נשלחו', async () => {
+    await as(A)
+    const id = (await db.query<{ id: string }>(insertProject)).rows[0].id
+    const read = async () => (await db.query<{ notes: string }>(`select notes from projects where id = '${id}'`)).rows[0].notes
+    expect(await read()).toBe('')
+    await db.query('select update_project($1, $2, $3)', [id, JSON.stringify({ ...JSON.parse(details), notes: 'הערה' }), '[]'])
+    expect(await read()).toBe('הערה')
+    await save(id, [])
+    expect(await read()).toBe('הערה')
   })
 
   it('כישלון לא משאיר שינוי חלקי', async () => {

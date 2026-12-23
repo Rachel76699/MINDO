@@ -13,7 +13,7 @@ export const blockedTerms = [
 const stripNikud = (text: string) => text.replace(/\u05BE/g, ' ').replace(/[\u0591-\u05C7]/g, '')
 
 export function findBlocked(text: string): string[] {
-  const clean = stripNikud(text)
+  const clean = stripNikud(text).replaceAll('**', '') // סימני הדגשה מהעורך
   return blockedTerms.filter((term) =>
     new RegExp(`(?<![\\u05D0-\\u05EA])[והבלמשכ]{0,3}${term}(?![\\u05D0-\\u05EA])`).test(clean),
   )

@@ -37,6 +37,12 @@ describe('רק ידע של ה-AI', () => {
     expect(verify({ body: 'משחק כדורגל' }).body).not.toContain('כדורגל')
   })
 
+  it('הערות המורה נכנסות לפרומפט רק כשיש', () => {
+    const lesson = { topic: 'א', objectives: 'ב', grade: 'ג', duration_minutes: 45 }
+    expect(userPrompt({ ...lesson, notes: 'בלי קבוצות' }, '', 'n')).toContain('הערות המורה: בלי קבוצות')
+    expect(userPrompt({ ...lesson, notes: '' }, '', 'n')).not.toContain('הערות המורה')
+  })
+
   it('הפרומפט בלי תגית מקור', () => {
     const lesson = { topic: 'א', objectives: 'ב', grade: 'ג', duration_minutes: 45 }
     expect(userPrompt(lesson, '', 'n')).not.toContain('<source')

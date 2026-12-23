@@ -51,7 +51,7 @@ async function readBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
 async function loadLesson(db: SupabaseClient, projectId: string) {
   const { data: project } = await db
     .from('projects')
-    .select('topic, objectives, grade, duration_minutes, reliance_mode, sources (extracted_text)')
+    .select('topic, objectives, notes, grade, duration_minutes, reliance_mode, sources (extracted_text)')
     .eq('id', projectId)
     .maybeSingle()
   if (!project) throw new UserError('הפרויקט לא נמצא.', 404)
@@ -65,7 +65,7 @@ async function loadLesson(db: SupabaseClient, projectId: string) {
     .join('\n\n---\n\n')
   if (!source && mode !== 'ai_only') throw new UserError('אין טקסט במקורות של הפרויקט.', 400)
 
-  checkBlocked(`${project.topic}\n${project.objectives}\n${source}`)
+  checkBlocked(`${project.topic}\n${project.objectives}\n${project.notes ?? ''}\n${source}`)
   return { mode, source, prompt: userPrompt(project as unknown as Lesson, source, nonce()) }
 }
 
